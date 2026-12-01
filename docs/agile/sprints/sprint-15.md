@@ -6,14 +6,14 @@
 
 | ID | Story | Points | Status |
 |---|---|---|---|
-| HW-131 | Adopt the Mad Mallard repository standards | 5 | In review ([PR #21](https://github.com/drakeg/hearthwild/pull/21)) |
-| HW-133 | Rewrite the README for the current game | 2 | In review |
-| HW-134 | Bug: the demo offered quests outside the Stillwood | 2 | In review |
-| HW-126 | Privacy policy and terms of use (drafts) | 2 | In review ([PR #28](https://github.com/drakeg/hearthwild/pull/28)) |
-| HW-123 | Gameplay trailer and press kit | 3 | In review |
-| HW-121 | Editions proposal (free and paid) | 1 | Proposal ready, waiting on PO |
-| HW-135 | Bug: v0.24.0 release failed in the catch-up job | 1 | In review |
-| HW-122 | Free demo build: the Stillwood only (levels 1–6) | 5 | In review |
+| HW-131 | Adopt the Mad Mallard repository standards | 5 | Done ([PR #21](https://github.com/drakeg/hearthwild/pull/21)) |
+| HW-133 | Rewrite the README for the current game | 2 | Done |
+| HW-134 | Bug: the demo offered quests outside the Stillwood | 2 | Done |
+| HW-126 | Privacy policy and terms of use (drafts) | 2 | Done ([PR #28](https://github.com/drakeg/hearthwild/pull/28)) |
+| HW-123 | Gameplay trailer and press kit | 3 | Done |
+| HW-121 | Editions proposal (free and paid) | 1 | Decided 2026-12-01 (see Sprint 16) |
+| HW-135 | Bug: v0.24.0 release failed in the catch-up job | 1 | Done |
+| HW-122 | Free demo build: the Stillwood only (levels 1–6) | 5 | Done |
 
 **Committed:** 12 points (+2 for HW-134, found during the sprint)
 
@@ -47,7 +47,9 @@
 - **2026-11-20:** HW-123: 15 real in-game captures at 1280×720 (HUD hidden, high graphics; about 4 minutes each under software rendering), caption cards, and a trailer assembled with ffmpeg. Its sound is an original synthesized pad, not licensed music. The press kit is in `docs/press/`. The first capture run came back all at the camp: the dev server teleported an old saved character instead of the one on camera. Fixed and recaptured. The world boss never appeared on screen even though the server sends it, so it's left out of the trailer (HW-141). Dark shots were brightened during the edit, and two empty ones dropped. While writing it I found the README said "ten dungeons"; there are nine, plus two raids. Fixed.
 
 ## Review
-*(At the end of the sprint.)*
+- **2026-11-20:** #20–#22 and #27–#29 merged; v0.24.0 (re-run), v0.25.0 and v0.25.1 released with the free demo for every system. All committed stories done.
+- **2026-11-25:** the Product Owner changed the license to MIT (#30), outside the sprint. The docs that still said AGPL were updated in Sprint 16.
 
 ## Retrospective
-*(At the end of the sprint.)*
+- **Went well:** real packaging and smoke tests caught demo problems before release; the release catch-up fix (HW-135) recovered v0.24.0.
+- **To improve:** trailer capture under software rendering was slow and fragile (a dev-server bug sent the camera to the wrong character, and the world boss never rendered). Check the first capture before running the rest, and keep capture tools in the repo.

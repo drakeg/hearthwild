@@ -6,7 +6,7 @@ These terms cover playing on a Hearthwild world run by the project. **Worlds run
 
 ## The software
 
-Hearthwild is free software under the **GNU Affero General Public License, version 3 or later** ([LICENSE](LICENSE)). You may run, study, change and share it under that license. It comes **with no warranty**: it's a game in early development, and saves, balance and features can change.
+Hearthwild is open source under the **MIT License** ([LICENSE](LICENSE)). You may use, change and share it under that license. It comes **with no warranty**: it's a game in early development, and saves, balance and features can change.
 
 ## Your account
 

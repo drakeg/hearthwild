@@ -46,5 +46,16 @@ export function levelColor(mobLevel, playerLevel) {
   return "#9d9d9d";
 }
 
-// The free demo: the Stillwood only, up to level 6. The full game has no such limits.
-export const DEMO = { zone: "stillwood", maxLevel: 6, fullGameUrl: "https://github.com/drakeg/hearthwild/releases/latest" };
+// The free edition (HW-137): the Stillwood and the Amber Downs, up to level 10, which is where
+// your first talent and your first mount arrive. The full game has no such limits.
+export const FREE_EDITION = {
+  name: "free edition",
+  zones: ["stillwood", "downs"],
+  zoneNames: "the Stillwood and the Amber Downs",
+  maxLevel: 10,
+  professionCap: 50,
+  dungeons: ["hollow-crypt", "harrow-barrow"],
+  fullGameUrl: "https://github.com/drakeg/hearthwild/releases/latest",
+};
+// The older name, from when the free build was a Stillwood-only demo.
+export const DEMO = FREE_EDITION;

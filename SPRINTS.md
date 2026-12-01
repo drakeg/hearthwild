@@ -1,6 +1,6 @@
 # Sprints
 
-**Vision:** an original, friendly online fantasy RPG that a small group of friends can host themselves or play together on a hosted world: classes, quests, dungeons, raids, professions and guilds, built openly under the AGPL.
+**Vision:** an original, friendly online fantasy RPG that a small group of friends can host themselves or play together on a hosted world: classes, quests, dungeons, raids, professions and guilds, built in the open under the MIT License.
 
 Sprints are one week. Each has a goal, committed stories from the [backlog](BACKLOG.md), and ends with a release, a review and a retrospective. Detail for each sprint (acceptance criteria, progress log, review, retro) is in [`docs/agile/sprints/`](docs/agile/sprints/); the process is in [`docs/agile/README.md`](docs/agile/README.md).
 
@@ -8,20 +8,21 @@ Sprints are one week. Each has a goal, committed stories from the [backlog](BACK
 
 | Sprint | Goal | Release | Status |
 |---|---|---|---|
-| [15](docs/agile/sprints/sprint-15.md) | Adopt the Mad Mallard standards; first step toward a paying customer | 0.25.0 | In progress |
+| [16](docs/agile/sprints/sprint-16.md) | The free edition (levels 1–10); trademark check; MIT docs | 0.26.0 | In progress |
 
 ## Planned
 
 | Sprint | Goal (draft, ordered by the Product Owner) |
 |---|---|
-| 16 | **Early-access launch, part 1:** free demo build (HW-122), terms and privacy (HW-126), supporter link (HW-125) |
-| 17 | **Early-access launch, part 2:** itch.io page with pay-what-you-want builds (HW-124), trailer and press kit (HW-123) |
-| 18 | **Hosted test world** (HW-100 / HW-132) and the Realms waitlist (HW-127) |
+| 17 | **New name** (HW-143), if the PO decides to rename: pick, check and apply it everywhere |
+| 18 | **Paid edition, part 1:** the polish pack's first pieces (HW-136): music and ambient sound, better lighting; creature models (HW-110) |
+| 19 | **Store launch** once the name and channel are settled (HW-124, HW-139), with the trailer and press kit |
 
 ## Done
 
 | Sprint | Goal | Release |
 |---|---|---|
+| [15](docs/agile/sprints/sprint-15.md) | Standards, free demo, README, privacy and terms, trailer | 0.25.0–0.25.1 |
 | [14](docs/agile/sprints/sprint-14.md) | The Molten Crown, a second raid | 0.24.0 |
 | [13](docs/agile/sprints/sprint-13.md) | Achievements and titles | 0.23.0 |
 | [12](docs/agile/sprints/sprint-12.md) | Mining and blacksmithing, a world boss, trading | 0.22.0 |

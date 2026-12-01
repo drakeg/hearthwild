@@ -6,7 +6,7 @@
 [![ci](https://github.com/drakeg/hearthwild/actions/workflows/ci.yml/badge.svg)](https://github.com/drakeg/hearthwild/actions/workflows/ci.yml) [![codeql](https://github.com/drakeg/hearthwild/actions/workflows/codeql.yml/badge.svg)](https://github.com/drakeg/hearthwild/actions/workflows/codeql.yml) [![release](https://github.com/drakeg/hearthwild/actions/workflows/release.yml/badge.svg)](https://github.com/drakeg/hearthwild/actions/workflows/release.yml) [![License](https://img.shields.io/github/license/drakeg/hearthwild)](https://github.com/drakeg/hearthwild/blob/HEAD/LICENSE) [![Release](https://img.shields.io/github/v/release/drakeg/hearthwild)](https://github.com/drakeg/hearthwild/releases/latest) [![Issues](https://img.shields.io/github/issues/drakeg/hearthwild)](https://github.com/drakeg/hearthwild/issues) [![Release date](https://img.shields.io/github/release-date/drakeg/hearthwild)](https://github.com/drakeg/hearthwild/releases/latest) [![Downloads](https://img.shields.io/github/downloads/drakeg/hearthwild/total)](https://github.com/drakeg/hearthwild/releases) [![Pull requests](https://img.shields.io/github/issues-pr/drakeg/hearthwild)](https://github.com/drakeg/hearthwild/pulls) [![Last commit](https://img.shields.io/github/last-commit/drakeg/hearthwild)](https://github.com/drakeg/hearthwild/commits/main) [![Commit activity](https://img.shields.io/github/commit-activity/m/drakeg/hearthwild)](https://github.com/drakeg/hearthwild/pulse)
 <!-- madmallard-badges:end -->
 
-An original online fantasy RPG for you and your friends. Four classes, nine zones and quests up to level 30, nine dungeons, two ten-player raids, a roaming world boss, four professions, guilds, mail, trading and achievements. Host it on your own computer or play on a friend's server. Free software under the AGPL.
+An original online fantasy RPG for you and your friends. Four classes, nine zones and quests up to level 30, nine dungeons, two ten-player raids, a roaming world boss, four professions, guilds, mail, trading and achievements. Host it on your own computer or play on a friend's server. Open source under the MIT License.
 
 **[Watch the trailer](docs/press/hearthwild-trailer.mp4)** · [Screenshots and press kit](docs/press/README.md)
 
@@ -15,8 +15,8 @@ An original online fantasy RPG for you and your friends. Four classes, nine zone
 | I want to… | Do this |
 |---|---|
 | **Play** | Download the installer for your system from the [latest release](https://github.com/drakeg/hearthwild/releases/latest): macOS (Apple Silicon or Intel), Windows or Linux. The app runs its own server, so friends can join you. |
-| **Try the free demo** | Download a `Hearthwild-Demo-…` file from the same release: the Stillwood and the Hollow Crypt, up to level 6. It installs alongside the full game with its own save. |
-| **Host for my home network** | `docker compose up -d --build`, then open `http://<this computer's address>:4180` from any device on the network. Add `HEARTHWILD_DEMO=1` to run the demo instead. |
+| **Try the free edition** | Download a `Hearthwild-Demo-…` file from the same release: the Stillwood and the Amber Downs, the Hollow Crypt and the Barrow of Harrow Hill, up to level 10, where your first talent and mount arrive. It installs alongside the full game with its own save. |
+| **Host for my home network** | `docker compose up -d --build`, then open `http://<this computer's address>:4180` from any device on the network. Add `HEARTHWILD_DEMO=1` to run the free edition instead. |
 | **Run from source** | Node.js 22 or later: `npm start`, then open http://127.0.0.1:4180. No `npm install` or build step is needed. |
 | **Contribute** | Read [CONTRIBUTING](CONTRIBUTING.md) and [AGENTS](AGENTS.md); see [SPRINTS](SPRINTS.md) and the [BACKLOG](BACKLOG.md) for what's next. |
 
@@ -110,7 +110,7 @@ Friends sign in over HTTPS when you share, so you choose a certificate and key t
 | `PORT` | Port | `4180` |
 | `DATA_DIR` | Where the world is saved | `data/` (Docker: the `hearthwild-data` volume) |
 | `TLS_CERT`, `TLS_KEY` | Certificate and key files; needed for signing in from other devices | none |
-| `HEARTHWILD_DEMO` | `1` runs the free demo | `0` |
+| `HEARTHWILD_DEMO` | `1` runs the free edition (two zones, up to level 10) | `0` |
 | `HEARTHWILD_CHARTER_SIGNATURES` | Signatures a new guild charter needs | `2` |
 
 Plain HTTP works for play on the same computer. From other devices, accounts need HTTPS: set `TLS_CERT` and `TLS_KEY`, and friends open `https://<your address>:4180`. Run only one server per save folder.
@@ -130,12 +130,12 @@ If someone forgets their password, the host can reset it in the Server Manager. 
 
 ## License
 
-Copyright © 2026 Greg (@drakeg) and Hearthwild contributors.
+Copyright © 2026 Greg Drake / Mad Mallard.
 
-Hearthwild is free software: you can redistribute it and/or modify it under the terms of the **GNU Affero General Public License, version 3 or (at your option) any later version**, as published by the Free Software Foundation. See [`LICENSE`](LICENSE). It comes with no warranty.
+Hearthwild's original code is released under the **MIT License**: see [`LICENSE`](LICENSE). You may use, copy, change and distribute it, including commercially, as long as the copyright notice and license text are kept. It comes with no warranty.
 
-The AGPL means that if you run a **modified** Hearthwild server for other people, you must offer them your modified source code. The game's opening screen has a "Get the source code" link for this; point it at your own copy.
+Releases up to and including 0.25.1 were published under the GNU AGPL v3 or later, and those copies keep that license.
 
 Using a world run by the project? See the [privacy policy](PRIVACY.md) and [terms of use](TERMS.md).
 
-Third-party assets keep their own licenses, listed in [`public/models/CREDITS.md`](public/models/CREDITS.md) (CC0 and CC-BY). The bundled three.js library is MIT-licensed.
+Third-party assets keep their own licenses, listed in [`public/models/CREDITS.md`](public/models/CREDITS.md) (CC0 and CC-BY). The bundled three.js library is also MIT-licensed.

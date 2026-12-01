@@ -1,4 +1,4 @@
-# Hearthwild game server. No npm dependencies: the server and client are plain Node 22 and
+# Hearthwild game server. No npm dependencies: the server and client are plain Node (22 or later) and
 # browser JavaScript, so the image only needs the source.
 FROM node:26-alpine
 ENV NODE_ENV=production \

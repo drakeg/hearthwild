@@ -2,7 +2,7 @@
 
 Thanks for wanting to help build Hearthwild! This guide covers the ground rules, how to set up the game, and how a change goes from an idea to a release.
 
-> **Licensing:** Hearthwild is free software under the [GNU AGPL v3 or later](LICENSE). By submitting a pull request, you agree that your contribution is licensed under the same terms. Assets you add must be CC0 or CC-BY (see the ground rules).
+> **Licensing:** Hearthwild is open source under the [MIT License](LICENSE). By submitting a pull request, you agree that your contribution is licensed under the same terms. Assets you add must be CC0 or CC-BY (see the ground rules).
 
 ## Ground rules
 

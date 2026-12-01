@@ -89,7 +89,7 @@ const publicPlayer = (p) => ({
 const zoneOf = (o) => o?.instance ?? null;
 export class World {
   constructor(saved = {}, { random = Math.random, combatRandom = random, charterSignatures, demo = false } = {}) {
-    // The free demo keeps everyone in the Stillwood, up to level 6.
+    // The free edition keeps everyone in its zones, up to its level cap.
     this.demo = demo ? DEMO : null;
     this.levelCap = demo ? DEMO.maxLevel : MAX_LEVEL;
     // In the demo, only quests whose giver stands in the Stillwood are offered.
@@ -97,7 +97,10 @@ export class World {
       const n = NPCS.find((x) => x.id === q.npc);
       return n ? zoneAt(n.x, n.z) : null;
     };
-    this.demoQuests = demo ? new Set(Object.values(QUESTS).filter((q) => giverZone(q) === DEMO.zone).map((q) => q.id)) : null;
+    // A quest is in the free edition when its giver, and anyone it sends you to, are in its zones.
+    const inFree = (q) => DEMO.zones.includes(giverZone(q)) && (!q.deliver || DEMO.zones.includes(giverZone({ npc: q.deliver.to })));
+    this.demoQuests = demo ? new Set(Object.values(QUESTS).filter(inFree).map((q) => q.id)) : null;
+    this.professionCap = demo ? DEMO.professionCap : 100;
     this.random = random;
     this.combatRandom = combatRandom;
     this.players = new Map();
@@ -452,7 +455,7 @@ export class World {
       "You are dead. Release your spirit to return to the nearest graveyard.",
       409,
     );
-    const trade = commerce(p, a, this.npcs, now);
+    const trade = commerce(p, a, this.npcs, now, this.professionCap);
     if (trade) {
       if (["active", "ready"].includes(p.quests.starleaf.status)) {
         p.quests.starleaf.progress = Math.min(4, p.materials.starleaf);
@@ -470,7 +473,7 @@ export class World {
     }
     if (a.type === "party") return this.parties.act(p, a, now, reject);
     if (a.type === "finder" && this.demo && a.op === "queue")
-      reject((a.dungeons ?? []).some((id) => (DUNGEONS[id]?.zone ?? "stillwood") !== this.demo.zone), "The demo includes the Hollow Crypt only.");
+      reject((a.dungeons ?? []).some((id) => !DEMO.dungeons.includes(id)), "The free edition includes the Hollow Crypt and the Barrow of Harrow Hill.");
     if (a.type === "finder") return this.finder.act(p, a, now, reject);
     if (a.type === "talent") return this.talent(p, a);
     if (a.type === "mail") return this.mail.act(p, a, now, reject);
@@ -542,11 +545,11 @@ export class World {
       return { message: "Mounted." };
     }
     if (a.type === "travel") {
-      reject(this.demo, "Caravans to other zones are part of the full game.");
       const npc = this.npcs.find((n) => n.id === p.talkedNpc && n.caravan);
       reject(!npc || distance(p, npc) > 4.5, "Speak to a caravan master to travel.");
       const to = stopById(a.to);
       reject(!to || to.id === npc.caravan, "Choose a destination.");
+      if (this.demo) reject(!this.demo.zones.includes(zoneAt(to.x, to.z)), `Caravans beyond ${this.demo.zoneNames} are part of the full game.`);
       reject(!this.knownStop(p, to), `You haven’t found ${to?.name ?? "that place"} yet. Travel there on foot first.`);
       reject((p.combatUntil ?? 0) > now, "You can’t leave while in combat.");
       const r = route(npc.caravan, to.id);
@@ -652,7 +655,7 @@ export class World {
       let count = 1;
       if (p.professions[craft]) {
         if (this.random() < p.professions[craft] / 250) count = 2;
-        p.professions[craft] = Math.min(100, p.professions[craft] + 1);
+        p.professions[craft] = Math.min(this.professionCap, p.professions[craft] + 1);
       }
       count = Math.min(count, POUCH_LIMIT - p.materials[kind]);
       r.depleted = true;
@@ -1223,10 +1226,10 @@ export class World {
         // Out in the world: stay inside the mountains and walk around houses, not through them.
         let nx = Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, p.x + p.input.x * speed * dt)),
           nz = Math.max(-WORLD_LIMIT, Math.min(WORLD_LIMIT, p.z + p.input.z * speed * dt));
-        if (this.demo && zoneAt(nx, nz) !== this.demo.zone) {
+        if (this.demo && !this.demo.zones.includes(zoneAt(nx, nz))) {
           if (p.demoEdgeAt === undefined || now - p.demoEdgeAt > 8000) {
             p.demoEdgeAt = now;
-            this.system(p, "The demo ends at the edge of the Stillwood. Get the full game to explore all nine zones.", now);
+            this.system(p, `The free edition ends here: ${this.demo.zoneNames} are yours to explore. Get the full game for all nine zones.`, now);
           }
           (nx = p.x), (nz = p.z);
         }
