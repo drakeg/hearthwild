@@ -103,6 +103,7 @@ export class Guilds {
       // ---------- Founding ----------
       case "buy-charter": {
         fail(!this.nearRegistrar(p), "Speak to the Guild Registrar at Wayfarer’s Camp.");
+        fail(this.world.demo, "Founding a guild is part of the full game. In the free edition you can join any guild that invites you.");
         fail(guild, "You are already in a guild.");
         fail(p.charter, "You already carry a guild charter.");
         const name = typeof a.name === "string" ? a.name.trim().replace(/\s+/g, " ") : "";

@@ -49,7 +49,7 @@ export function surplus(p, kind = "starleaf") {
       (kind === "starleaf" && ["active", "ready"].includes(p.quests.starleaf.status) ? 4 : 0),
   );
 }
-export function commerce(p, a, npcs, now) {
+export function commerce(p, a, npcs, now, professionCap = 100) {
   if (!["buy", "sell", "buyback", "learn", "craft", "consume"].includes(a.type))
     return null;
   if (["buy", "sell", "buyback", "learn"].includes(a.type)) {
@@ -167,7 +167,7 @@ export function commerce(p, a, npcs, now) {
     p.inventory.push({ id: randomUUID(), template: a.recipe });
     tally(p, "crafted");
     // Harder recipes teach more.
-    p.professions.blacksmithing = Math.min(100, p.professions.blacksmithing + (recipe.skill + 10 >= p.professions.blacksmithing ? 3 : 1));
+    p.professions.blacksmithing = Math.min(professionCap, p.professions.blacksmithing + (recipe.skill + 10 >= p.professions.blacksmithing ? 3 : 1));
     return { message: `Forged ${recipe.name} · Blacksmithing ${p.professions.blacksmithing}/100.` };
   }
   if (a.type === "craft") {
@@ -193,7 +193,7 @@ export function commerce(p, a, npcs, now) {
     for (const [kind, n] of Object.entries(recipe.herbs)) p.materials[kind] -= n;
     p.inventory.push({ id: randomUUID(), template: a.recipe });
     tally(p, "crafted");
-    p.professions.alchemy = Math.min(100, p.professions.alchemy + 1);
+    p.professions.alchemy = Math.min(professionCap, p.professions.alchemy + 1);
     return {
       message: `Crafted ${recipe.name} · Alchemy ${p.professions.alchemy}/100.`,
     };

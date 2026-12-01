@@ -9,11 +9,11 @@ Everything here may be used to write about, stream or share Hearthwild. Screensh
 | **Game** | Hearthwild |
 | **Genre** | Online fantasy role-playing game, small-group multiplayer |
 | **Developer** | Greg ([@drakeg](https://github.com/drakeg)) and contributors |
-| **Status** | Early access, free demo available |
+| **Status** | Early access, free edition available |
 | **Platforms** | macOS (Apple Silicon and Intel), Windows, Linux; any server can also be played in a WebGL 2 browser |
 | **Players** | Solo, groups of 5, raids of 10; a world is sized for a group of friends |
-| **Price** | Free demo; paid edition planned (see the [editions proposal](../business/editions.md)) |
-| **License** | Free software, GNU AGPL-3.0-or-later |
+| **Price** | Free edition; paid edition planned (see [editions](../business/editions.md)) |
+| **License** | Open source, MIT License |
 | **Website** | [github.com/drakeg/hearthwild](https://github.com/drakeg/hearthwild) |
 | **Download** | [Latest release](https://github.com/drakeg/hearthwild/releases/latest) |
 
@@ -27,7 +27,7 @@ Everything here may be used to write about, stream or share Hearthwild. Screensh
 
 Group up for nine dungeons, each one your group's own copy, with bosses whose attacks you dodge and whose spells you interrupt. At level 28, gather ten friends for the Sundered Spire or the Molten Crown. When Gharrowmaw, the Wandering Colossus, wakes, the whole world hears.
 
-Between adventures, there are herbalism, alchemy, mining and blacksmithing, plus guilds, mail, face-to-face trading and 25 achievements. The desktop app runs its own server, so anyone can host a world for friends. Hearthwild is free software.
+Between adventures, there are herbalism, alchemy, mining and blacksmithing, plus guilds, mail, face-to-face trading and 25 achievements. The desktop app runs its own server, so anyone can host a world for friends. Hearthwild is open source.
 
 ## Features
 
@@ -37,7 +37,7 @@ Between adventures, there are herbalism, alchemy, mining and blacksmithing, plus
 - A roaming world boss announced to everyone online.
 - Four professions, guilds with ranks, mail, trading, faction chat, and 25 achievements with titles.
 - One-click hosting from the desktop app, with a Server Manager for invites, moderation and backups; Docker for home servers.
-- A free demo: the Stillwood and the Hollow Crypt, up to level 6.
+- A free edition: the Stillwood and the Amber Downs, the Hollow Crypt and the Barrow of Harrow Hill, up to level 10.
 
 ## Media
 

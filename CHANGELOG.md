@@ -1,3 +1,11 @@
+## 0.26.0 — The Free Edition (Sprint 16)
+
+- **The free edition** (HW-137) replaces the demo. It now covers the Stillwood **and the Amber Downs**, up to **level 10**, so your first talent and your first mount arrive before the cap. It includes the Hollow Crypt and the Barrow of Harrow Hill (on foot or through the Dungeon Finder), caravans between Wayfarer’s Camp and Harrowford, every quest that can be finished there, and all four professions up to skill 50. You can join any guild; founding one is part of the full game. Your demo characters carry on.
+- **License:** Hearthwild's code is now under the **MIT License** (#30). The README, contributing guide, terms, opening screen and `package.json` now say so. Releases up to 0.25.1 keep the AGPL.
+- **For contributors** (HW-145): CI now tests on Node 22 and Node 26.
+- **Business notes:** the editions decisions and a preliminary trademark check are in `docs/business/`.
+- A hundred and forty-one checks, including new tests for the free edition's borders, caravans, dungeons, quests, profession cap and guild rules.
+
 ## 0.25.1 — Demo polish (Sprint 15)
 
 - **The demo's quest log** (HW-134) now offers only the Stillwood's quests: *A thorn in the wood*, *A remedy for the grove* and the Hollow Crypt. Quests from other zones belong to the full game.

@@ -1,21 +1,31 @@
-# Editions: free and paid (HW-121 proposal)
+# Editions: free and paid (HW-121)
 
-*Proposed 2026-11-20 for the Product Owner. Direction given: "a limited version for free and a much more robust and polished version for the paid." Nothing here is decided until the questions at the end are answered.*
+*Proposed 2026-11-20; decisions recorded 2026-12-01. Direction: "a limited version for free and a much more robust and polished version for the paid."*
 
-## The constraint: the code is AGPL
+## Decisions (2026-12-01)
 
-Everything already published is AGPL-3.0, so anyone may build the full game from source, forever. That can't be undone, and it's fine: most players never build from source. A paid edition has to sell what the source alone doesn't give them:
+| Question | Decision |
+|---|---|
+| 1. Free edition scope | *"It should get them excited to continue, but not too far that they get bored."* **Levels 1–10**: the Stillwood and the Amber Downs, two dungeons. Level 10 brings the first talent and the first mount, then the cap. Built in HW-137 (v0.26.0). |
+| 2. Where the paid build lives | Undecided. Until then, both builds stay on GitHub Releases. |
+| 3. Signing fees | Not now. Keep making releases that get the game ready to sell; signing (HW-138) waits. |
+| 4. Trademark search | **Done** (HW-142): see [trademark.md](trademark.md). **"Hearthwild" is already used by another game on Steam**, so a rename is recommended before any paid launch. |
 
-1. **Convenience:** signed, one-click installers and automatic updates, versus building it yourself.
-2. **Content the project keeps:** *new* art, music, zones, dungeons and quests can be released under a separate, non-free content license, kept out of this repository, because the project owns its copyright. The engine stays AGPL; the paid content pack doesn't have to be. (Contributors' work stays AGPL unless they agree otherwise, so paid content should be made by the owner or under a contributor agreement.)
+## The constraint: the code is open source
+
+Since 2026-11-25 the code is under the **MIT License** (releases up to 0.25.1 were AGPL-3.0). Anyone may build the full game from source, and under MIT may even sell or host their own modified copies. Most players never build from source, but a paid edition has to sell what the source alone doesn't give them:
+
+1. **Convenience:** ready-made, one-click installers and automatic updates, versus building it yourself.
+2. **Content the project keeps:** *new* art, music, zones, dungeons and quests can be released under a separate content license and kept out of this repository, because the project owns its copyright. The engine stays MIT; the paid content pack doesn't have to. (Contributors' work is MIT unless they agree otherwise, so paid content should be made by the owner or under a contributor agreement.)
 3. **Services:** hosted worlds (Realms), cross-device accounts, support.
+4. **The name:** a registered trademark is what stops others from selling copies *as* this game. That makes the trademark question (decision 4) matter more under MIT.
 
 ## Proposed editions
 
 | | **Hearthwild Free** | **Hearthwild** (paid, early access) |
 |---|---|---|
 | **Price** | Free | Pay what you want, $10 suggested, $5 minimum (itch.io); later a fixed price on Steam |
-| **World** | The Stillwood and the Amber Downs, **levels 1–10** | All nine zones, levels 1–30, and future zones |
+| **World** | The Stillwood and the Amber Downs, **levels 1–10** (built in v0.26.0) | All nine zones, levels 1–30, and future zones |
 | **Dungeons** | The Hollow Crypt and the Barrow of Harrow Hill | All nine, both raids, the world boss |
 | **Classes** | All four (so players can find their favourite) | All four, plus future classes |
 | **Professions** | Herbalism and Mining to skill 50 | All four to 100 |

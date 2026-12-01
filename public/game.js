@@ -2396,7 +2396,7 @@ function showDemoBanner(demo) {
   demoBanner.href = demo.fullGameUrl;
   demoBanner.target = "_blank";
   demoBanner.rel = "noopener";
-  demoBanner.textContent = `Free demo · the Stillwood, up to level ${demo.maxLevel} · Get the full game →`;
+  demoBanner.textContent = `Free edition · ${demo.zoneNames}, up to level ${demo.maxLevel} · Get the full game →`;
   document.getElementById("hud").append(demoBanner);
 }
 const achievementsUi = createAchievementsUi({
