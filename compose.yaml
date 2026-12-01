@@ -3,20 +3,21 @@
 # any other device on the same network. The world is saved in the `hearthwild-data` volume,
 # separate from the desktop app's save. Stop with `docker compose down` (the data volume stays).
 services:
-  hearthwild:
+  wayhallow:
     build: .
-    image: hearthwild:local
-    container_name: hearthwild
+    image: wayhallow:local
+    container_name: wayhallow
     restart: unless-stopped
     ports:
-      - "${HEARTHWILD_PORT:-4180}:4180"
+      - "${WAYHALLOW_PORT:-4180}:4180"
     environment:
       HOST: 0.0.0.0
       PORT: 4180
       DATA_DIR: /data
-      # Set HEARTHWILD_DEMO=1 to run the free edition (the Stillwood and the Amber Downs, up to level 10).
-      HEARTHWILD_DEMO: ${HEARTHWILD_DEMO:-0}
+      # Set WAYHALLOW_DEMO=1 to run the free edition (the Stillwood and the Amber Downs, up to level 10).
+      WAYHALLOW_DEMO: ${WAYHALLOW_DEMO:-0}
     volumes:
+      # The volume keeps its name from before the rename, so existing worlds carry on.
       - hearthwild-data:/data
 
 volumes:

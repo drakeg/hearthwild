@@ -9,7 +9,7 @@
 | 1. Free edition scope | *"It should get them excited to continue, but not too far that they get bored."* **Levels 1–10**: the Stillwood and the Amber Downs, two dungeons. Level 10 brings the first talent and the first mount, then the cap. Built in HW-137 (v0.26.0). |
 | 2. Where the paid build lives | Undecided. Until then, both builds stay on GitHub Releases. |
 | 3. Signing fees | Not now. Keep making releases that get the game ready to sell; signing (HW-138) waits. |
-| 4. Trademark search | **Done** (HW-142): see [trademark.md](trademark.md). **"Hearthwild" is already used by another game on Steam**, so a rename is recommended before any paid launch. |
+| 4. Trademark search | **Done** (HW-142): see [trademark.md](trademark.md). **"Hearthwild" was already used by another game on Steam**, so the game was renamed **Wayhallow** (HW-143, v0.27.0). |
 
 ## The constraint: the code is open source
 
@@ -22,7 +22,7 @@ Since 2026-11-25 the code is under the **MIT License** (releases up to 0.25.1 we
 
 ## Proposed editions
 
-| | **Hearthwild Free** | **Hearthwild** (paid, early access) |
+| | **Wayhallow Free** | **Wayhallow** (paid, early access) |
 |---|---|---|
 | **Price** | Free | Pay what you want, $10 suggested, $5 minimum (itch.io); later a fixed price on Steam |
 | **World** | The Stillwood and the Amber Downs, **levels 1–10** (built in v0.26.0) | All nine zones, levels 1–30, and future zones |
@@ -57,4 +57,4 @@ This replaces the current demo (the Stillwood, up to level 6). The `HEARTHWILD_D
 1. **Free edition scope:** levels 1–10 with two zones (proposed), or keep it smaller (levels 1–6, the current demo)?
 2. **Where the paid build lives:** itch.io first (proposed), with GitHub Releases carrying only the free build? Or keep full builds on GitHub too, and sell only Realms and the polish pack?
 3. **Signing fees:** start paying for Apple and Windows signing now (about US$200–500/year), or after the first sales?
-4. **Trademark:** run a trademark search for "Hearthwild" before spending on a store page? (A search is free; a US filing is about US$350 per class.)
+4. **Trademark:** run a trademark search for "Wayhallow" before spending on a store page? (A search is free; a US filing is about US$350 per class.)

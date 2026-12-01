@@ -1,6 +1,6 @@
 # Agent operating instructions
 
-For AI coding agents (and humans) working on Hearthwild. Follows the [Mad Mallard repository standards](https://github.com/drakeg/madmallard-repository-standards); where this file and those standards differ, **this file wins** for this project.
+For AI coding agents (and humans) working on Wayhallow. Follows the [Mad Mallard repository standards](https://github.com/drakeg/madmallard-repository-standards); where this file and those standards differ, **this file wins** for this project.
 
 ## Read first
 
@@ -8,7 +8,7 @@ For AI coding agents (and humans) working on Hearthwild. Follows the [Mad Mallar
 
 ## Project rules (never break these)
 
-1. **Original work only.** All code, art, names and text are original, or assets are CC0 / CC-BY and credited in `public/models/CREDITS.md`. No assets, code, names or protocols from any commercial game. Don't name or compare Hearthwild to other commercial games in code, docs or release notes.
+1. **Original work only.** All code, art, names and text are original, or assets are CC0 / CC-BY and credited in `public/models/CREDITS.md`. No assets, code, names or protocols from any commercial game. Don't name or compare Wayhallow to other commercial games in code, docs or release notes.
 2. **Never touch a real save.** `data/world.json` (and any `DATA_DIR` in use) belongs to the player. Tests and dev servers use their own temporary folders.
 3. **License:** MIT (since 2026-11-25; releases up to 0.25.1 were AGPL-3.0-or-later). New files are under the same license.
 4. **No runtime npm dependencies** for the server or client unless the Product Owner agrees; the game runs on plain Node 22 and browser JavaScript (Three.js is vendored).

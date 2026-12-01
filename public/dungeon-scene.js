@@ -1,4 +1,4 @@
-// Builds Hearthwild's dungeons from the KayKit Dungeon pack (CC0) using the shared layouts.
+// Builds Wayhallow's dungeons from the KayKit Dungeon pack (CC0) using the shared layouts.
 // Each dungeon has a theme: tinted stone, floors, light colour and dressing of its own.
 import * as THREE from "./vendor/three.module.js";
 import { GLTFLoader } from "./vendor/addons/GLTFLoader.js";

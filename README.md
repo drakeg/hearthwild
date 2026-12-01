@@ -1,4 +1,4 @@
-# Hearthwild
+# Wayhallow
 
 <!-- madmallard-badges:start -->
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) ![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?logo=docker&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=white) ![Node.js 22](https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white) ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white) ![Electron](https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white) ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-informational)
@@ -8,15 +8,17 @@
 
 An original online fantasy RPG for you and your friends. Four classes, nine zones and quests up to level 30, nine dungeons, two ten-player raids, a roaming world boss, four professions, guilds, mail, trading and achievements. Host it on your own computer or play on a friend's server. Open source under the MIT License.
 
-**[Watch the trailer](docs/press/hearthwild-trailer.mp4)** · [Screenshots and press kit](docs/press/README.md)
+*Formerly called Hearthwild (renamed in v0.27.0).*
+
+**[Watch the trailer](docs/press/wayhallow-trailer.mp4)** · [Screenshots and press kit](docs/press/README.md)
 
 ## Quick start
 
 | I want to… | Do this |
 |---|---|
 | **Play** | Download the installer for your system from the [latest release](https://github.com/drakeg/hearthwild/releases/latest): macOS (Apple Silicon or Intel), Windows or Linux. The app runs its own server, so friends can join you. |
-| **Try the free edition** | Download a `Hearthwild-Demo-…` file from the same release: the Stillwood and the Amber Downs, the Hollow Crypt and the Barrow of Harrow Hill, up to level 10, where your first talent and mount arrive. It installs alongside the full game with its own save. |
-| **Host for my home network** | `docker compose up -d --build`, then open `http://<this computer's address>:4180` from any device on the network. Add `HEARTHWILD_DEMO=1` to run the free edition instead. |
+| **Try the free edition** | Download a `Wayhallow-Free-…` file from the same release: the Stillwood and the Amber Downs, the Hollow Crypt and the Barrow of Harrow Hill, up to level 10, where your first talent and mount arrive. It installs alongside the full game with its own save. |
+| **Host for my home network** | `docker compose up -d --build`, then open `http://<this computer's address>:4180` from any device on the network. Add `WAYHALLOW_DEMO=1` to run the free edition instead. |
 | **Run from source** | Node.js 22 or later: `npm start`, then open http://127.0.0.1:4180. No `npm install` or build step is needed. |
 | **Contribute** | Read [CONTRIBUTING](CONTRIBUTING.md) and [AGENTS](AGENTS.md); see [SPRINTS](SPRINTS.md) and the [BACKLOG](BACKLOG.md) for what's next. |
 
@@ -110,12 +112,14 @@ Friends sign in over HTTPS when you share, so you choose a certificate and key t
 | `PORT` | Port | `4180` |
 | `DATA_DIR` | Where the world is saved | `data/` (Docker: the `hearthwild-data` volume) |
 | `TLS_CERT`, `TLS_KEY` | Certificate and key files; needed for signing in from other devices | none |
-| `HEARTHWILD_DEMO` | `1` runs the free edition (two zones, up to level 10) | `0` |
-| `HEARTHWILD_CHARTER_SIGNATURES` | Signatures a new guild charter needs | `2` |
+| `WAYHALLOW_DEMO` (or the older `HEARTHWILD_DEMO`) | `1` runs the free edition (two zones, up to level 10) | `0` |
+| `WAYHALLOW_CHARTER_SIGNATURES` (or `HEARTHWILD_…`) | Signatures a new guild charter needs | `2` |
 
 Plain HTTP works for play on the same computer. From other devices, accounts need HTTPS: set `TLS_CERT` and `TLS_KEY`, and friends open `https://<your address>:4180`. Run only one server per save folder.
 
 ### Saves and recovery
+
+**Coming from Hearthwild?** The first time Wayhallow starts, the desktop app copies your Hearthwild world, Server Manager settings and sign-ins into its own folder, and leaves the old folder as a backup with a note in it. The Docker setup keeps using the same `hearthwild-data` volume, and the older `HEARTHWILD_*` settings still work. On a Mac, the new app installs as *Wayhallow* beside the old *Hearthwild* app, which you can delete once Wayhallow is running.
 
 The world is saved to `world.json` in the data folder every few seconds and on shutdown, written to a temporary file and then renamed. Back it up with the server stopped, or use **Back up now** in the Server Manager.
 
@@ -132,7 +136,7 @@ If someone forgets their password, the host can reset it in the Server Manager. 
 
 Copyright © 2026 Greg Drake / Mad Mallard.
 
-Hearthwild's original code is released under the **MIT License**: see [`LICENSE`](LICENSE). You may use, copy, change and distribute it, including commercially, as long as the copyright notice and license text are kept. It comes with no warranty.
+Wayhallow's original code is released under the **MIT License**: see [`LICENSE`](LICENSE). You may use, copy, change and distribute it, including commercially, as long as the copyright notice and license text are kept. It comes with no warranty.
 
 Releases up to and including 0.25.1 were published under the GNU AGPL v3 or later, and those copies keep that license.
 

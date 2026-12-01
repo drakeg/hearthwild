@@ -1,3 +1,10 @@
+## 0.27.0 — Wayhallow (Sprint 17)
+
+- **Hearthwild is now Wayhallow** (HW-143). Another game already uses the old name, so the game has a new one before it goes on sale. You'll see it on the opening screen, in the window and app names, the downloads (`Wayhallow-…` and `Wayhallow-Free-…`), the Server Manager, the docs, the press kit and the trailer.
+- **Nothing is lost:** the first time the desktop app starts as Wayhallow, it copies your Hearthwild world, Server Manager settings and sign-ins, and keeps the old folder as a backup. Browser sign-ins, Docker worlds (the `hearthwild-data` volume) and `HEARTHWILD_*` settings carry on; new `WAYHALLOW_*` settings work too. On a Mac, Wayhallow installs beside the old Hearthwild app, which you can delete afterwards.
+- **For contributors:** the trailer can be rebuilt from the press-kit screenshots with `tools/trailer/assemble.sh`.
+- A hundred and forty-three checks, including new tests for the folder migration and the old settings.
+
 ## 0.26.0 — The Free Edition (Sprint 16)
 
 - **The free edition** (HW-137) replaces the demo. It now covers the Stillwood **and the Amber Downs**, up to **level 10**, so your first talent and your first mount arrive before the cap. It includes the Hollow Crypt and the Barrow of Harrow Hill (on foot or through the Dungeon Finder), caravans between Wayfarer’s Camp and Harrowford, every quest that can be finished there, and all four professions up to skill 50. You can join any guild; founding one is part of the full game. Your demo characters carry on.

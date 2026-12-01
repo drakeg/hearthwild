@@ -1,8 +1,8 @@
 # Privacy policy
 
-*Draft for review: 2026-11-20. Have it checked by a lawyer before Hearthwild offers paid or hosted services.*
+*Draft for review: 2026-11-20. Have it checked by a lawyer before Wayhallow offers paid or hosted services.*
 
-Hearthwild collects as little as it can. This policy covers the Hearthwild game, the desktop app and the demo, and any Hearthwild world run by the project itself. **If you play on a world someone else hosts** (a friend's app, a home server, a community server), that host runs the server and is responsible for it; this policy describes what the software stores, so you know what they can see.
+Wayhallow collects as little as it can. This policy covers the Wayhallow game, the desktop app and the demo, and any Wayhallow world run by the project itself. **If you play on a world someone else hosts** (a friend's app, a home server, a community server), that host runs the server and is responsible for it; this policy describes what the software stores, so you know what they can see.
 
 ## What the server stores
 

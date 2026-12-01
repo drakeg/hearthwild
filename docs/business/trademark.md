@@ -1,5 +1,7 @@
 # Trademark check: "Hearthwild" (HW-142)
 
+**Outcome (2026-12-01):** the Product Owner chose a new name, **Wayhallow**. A quick search found no game, app or trademark with that name. Before filing, have an attorney clear it, and check the domains (HW-147).
+
 *Preliminary search, 2026-12-01. This is not legal advice or a clearance opinion. Before spending money on a store page or a filing, have a trademark attorney run a full clearance search.*
 
 ## Findings

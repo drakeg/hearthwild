@@ -137,7 +137,7 @@ export class World {
     this.crypts = new Crypts(this);
     this.worldBoss = new WorldBoss(this, saved.worldBoss);
     this.guilds = new Guilds(this, saved.guilds, {
-      signatures: charterSignatures ?? (Number(process.env.HEARTHWILD_CHARTER_SIGNATURES) || 2),
+      signatures: charterSignatures ?? (Number(process.env.WAYHALLOW_CHARTER_SIGNATURES ?? process.env.HEARTHWILD_CHARTER_SIGNATURES) || 2),
     });
   }
   // What other players see, including the guild name under their nameplate.

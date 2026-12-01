@@ -1,6 +1,6 @@
 # Security
 
-Hearthwild runs a game server that people sign in to, so security problems matter.
+Wayhallow runs a game server that people sign in to, so security problems matter.
 
 ## Reporting a problem
 

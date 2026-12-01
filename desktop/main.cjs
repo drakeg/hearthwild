@@ -15,13 +15,22 @@ let win,
   origin,
   activeData,
   quitting = false;
-const gotLock = app.requestSingleInstanceLock();
-if (!gotLock) app.quit();
-// The free demo build carries a demo.json beside package.json. It runs as its own app with its
+// The free edition build carries a demo.json beside package.json. It runs as its own app with its
 // own save, so it never touches a full-game world.
 const DEMO = fs.existsSync(path.join(__dirname, "../demo.json"));
 if (DEMO) process.env.HEARTHWILD_DEMO = "1";
-app.setName(DEMO ? "Hearthwild Demo" : "Hearthwild");
+// The game was called Hearthwild until v0.27.0: bring that app's folder (world, settings and
+// sign-ins) across on the first launch, then use the new name's folder from here on.
+const APP_NAME = DEMO ? "Wayhallow Free" : "Wayhallow";
+try {
+  require("./rename.cjs").migrateUserData(app.getPath("appData"), DEMO ? "Hearthwild Demo" : "Hearthwild", APP_NAME);
+} catch (e) {
+  console.error("Couldn't copy the Hearthwild folder:", e);
+}
+app.setName(APP_NAME);
+app.setPath("userData", path.join(app.getPath("appData"), APP_NAME));
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) app.quit();
 ipcMain.handle("hearthwild:quit", (event) => {
   if (win && event.sender === win.webContents) {
     app.quit();
@@ -59,7 +68,7 @@ function allowedData(candidate) {
     return (
       dir === own ||
       (roots.some((r) => dir.startsWith(r)) &&
-        dir.endsWith(path.join("hearthwild", "data")) &&
+        (dir.endsWith(path.join("hearthwild", "data")) || dir.endsWith(path.join("wayhallow", "data"))) &&
         JSON.parse(fs.readFileSync(path.join(dir, "world.json"), "utf8"))
           .product === "hearthwild")
     );
@@ -171,7 +180,7 @@ async function restartServer() {
 function openManager() {
   if (manager) return manager.show(), manager.focus();
   manager = new BrowserWindow({
-    title: "Hearthwild Server Manager",
+    title: "Wayhallow Server Manager",
     width: 760,
     height: 720,
     minWidth: 560,
@@ -278,7 +287,7 @@ async function launch() {
     origin = await localServer(dataDir);
   }
   win = new BrowserWindow({
-    title: "Hearthwild",
+    title: "Wayhallow",
     width: 1280,
     height: 850,
     minWidth: 480,
@@ -349,8 +358,8 @@ async function launch() {
 }
 async function importSave() {
   const picked = await dialog.showOpenDialog(win, {
-    title: "Import an existing Hearthwild world.json save",
-    filters: [{ name: "Hearthwild save", extensions: ["json"] }],
+    title: "Import an existing Wayhallow world.json save",
+    filters: [{ name: "Wayhallow save", extensions: ["json"] }],
     properties: ["openFile"],
   });
   if (picked.canceled) return;
@@ -363,7 +372,7 @@ async function importSave() {
         (p) => typeof p.id !== "string" || typeof p.name !== "string",
       )
     )
-      throw Error("Choose a Hearthwild world.json save.");
+      throw Error("Choose a Wayhallow world.json save.");
     const answer = await dialog.showMessageBox(win, {
       type: "question",
       buttons: ["Cancel", "Import save"],
@@ -397,7 +406,7 @@ if (gotLock)
     .whenReady()
     .then(launch)
     .catch((e) => {
-      dialog.showErrorBox("Hearthwild could not start", e.message);
+      dialog.showErrorBox("Wayhallow could not start", e.message);
       app.quit();
     });
 app.on("activate", () => {

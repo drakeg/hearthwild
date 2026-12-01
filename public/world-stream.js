@@ -1,6 +1,6 @@
 // The wider world, streamed around the player: terrain chunks with distance-based detail,
 // zone-specific scenery from the Stylized Nature MegaKit, road surfaces, lakes and ice, and
-// towns built from Medieval Village MegaKit pieces (Quaternius, CC0). Original Hearthwild code.
+// towns built from Medieval Village MegaKit pieces (Quaternius, CC0). Original Wayhallow code.
 import * as THREE from "./vendor/three.module.js";
 import { GLTFLoader } from "./vendor/addons/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/meshopt_decoder.module.js";

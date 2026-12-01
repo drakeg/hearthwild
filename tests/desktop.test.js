@@ -39,6 +39,9 @@ test("desktop quit bridge exposes only quit and accepts requests only from the g
       requestSingleInstanceLock: () => false,
       quit: () => quits++,
       setName: () => {},
+      // An empty app-data folder: nothing from Hearthwild to copy.
+      getPath: () => localRequire("node:os").tmpdir() + "/wayhallow-test-appdata-none",
+      setPath: () => {},
       on: () => {},
     },
     electron = {
@@ -56,7 +59,7 @@ test("desktop quit bridge exposes only quit and accepts requests only from the g
   const handlers = new Map();
   const context = vm.createContext({
     require: (name) =>
-      name === "electron" ? electron : name === "./server-config.cjs" ? localRequire("../desktop/server-config.cjs") : localRequire(name),
+      name === "electron" ? electron : name.startsWith("./") ? localRequire("../desktop/" + name.slice(2)) : localRequire(name),
     setInterval: () => ({ unref() {} }),
     __dirname: "/test/desktop",
     process,

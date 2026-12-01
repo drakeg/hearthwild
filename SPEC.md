@@ -1,4 +1,4 @@
-# Hearthwild: RPG foundation, 0.2
+# Wayhallow: RPG foundation, 0.2
 
 Original cooperative fantasy RPG with independent code, world data and procedural visuals. No third-party game executable, assets, account or protocol is required.
 

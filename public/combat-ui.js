@@ -1,5 +1,5 @@
 // MMO-style combat presentation: unit frames, nameplates, floating combat text,
-// cast bar, error/zone text, XP bar, death and level-up feedback. Original Hearthwild UI.
+// cast bar, error/zone text, XP bar, death and level-up feedback. Original Wayhallow UI.
 import * as THREE from "./vendor/three.module.js";
 import { levelColor } from "./world-config.js";
 import { MAX_LEVEL } from "./terrain.js";

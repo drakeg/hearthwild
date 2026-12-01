@@ -4,9 +4,9 @@ Ordered by priority: the top is next. The Product Owner (Greg) sets the order; a
 
 **Status:** `Ready` = meets the Definition of Ready · `Backlog` = still needs refinement
 
-## Current sprint: [Sprint 16](docs/agile/sprints/sprint-16.md)
+## Current sprint: [Sprint 17](docs/agile/sprints/sprint-17.md)
 
-HW-137 Free edition (levels 1–10) · HW-142 Trademark check · HW-144 MIT docs · HW-145 CI on Node 22 and 26
+HW-143 Rename to Wayhallow
 
 ## Priorities (updated 2026-11-19)
 
@@ -30,9 +30,10 @@ Planned on 2026-11-13 from a monetization review. Ordered so each step tests dem
 |---|---|---|---|---|
 | HW-121 | Chore | Decide what's sold versus free: **decided 2026-12-01** (see [editions](docs/business/editions.md)); the paid channel is still open | 1 | Done |
 | HW-141 | Bug | **Check that the world boss shows in the game window on a real graphics card.** The server sends it to nearby players (verified over the real API), but in the slow software renderer used for the trailer it never appeared on screen. Needed before it goes in a trailer | Gameplay | 1 | Ready |
-| HW-143 | Chore | **Rename the game before any paid launch.** Another game is called *Hearthwild* on Steam ([trademark.md](docs/business/trademark.md)). Pick 5–10 coined names, check stores and the USPTO, get attorney clearance, file in Classes 9 and 41 | Monetization | 5 | Waiting on PO |
+| HW-143 | Chore | **Rename the game to Wayhallow** (chosen 2026-12-01; another game is called *Hearthwild* on Steam, see [trademark.md](docs/business/trademark.md)) | Monetization | 5 | In sprint |
+| HW-146 | Chore | **Rename the repository** to `drakeg/wayhallow` (GitHub redirects the old address), then update links, badges and the trailer's end card (`tools/trailer/assemble.sh`). *Needs the PO's OK* | Process & Tooling | 1 | Waiting on PO |
+| HW-147 | Chore | **Secure the name:** register wayhallow.com (and common misspellings), check social handles, attorney clearance, then file in Classes 9 and 41 (about US$350 each) | Monetization | 2 | Waiting on PO |
 | HW-136 | Story | **Polish pack** for the paid edition: music, ambient sound, lighting, new creature and armour models, in a private content repo | 13 | Backlog |
-| HW-137 | Story | **Free edition:** grow the demo to levels 1–10, the Stillwood and the Amber Downs, two dungeons, capped professions, with an Upgrade screen | 5 | In sprint |
 | HW-138 | Story | **Signed builds** and automatic updates (Apple notarization, Windows code signing). *Yearly fees, needs approval* | 5 | Backlog |
 | HW-139 | Story | **Paid build distribution** through itch.io, with the free build on GitHub Releases | 3 | Backlog |
 | HW-140 | Chore | **Content split:** paid-only assets under a separate content license, plus a contributor agreement | 3 | Backlog |

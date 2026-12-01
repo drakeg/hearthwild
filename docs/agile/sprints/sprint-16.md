@@ -6,11 +6,11 @@
 
 | ID | Story | Points | Status |
 |---|---|---|---|
-| HW-137 | Free edition: the Stillwood and the Amber Downs, levels 1–10, two dungeons, professions to 50, joining (not founding) guilds | 5 | In review |
+| HW-137 | Free edition: the Stillwood and the Amber Downs, levels 1–10, two dungeons, professions to 50, joining (not founding) guilds | 5 | Done |
 | HW-121 | Record the editions decisions | 1 | Done |
 | HW-142 | Preliminary trademark search for "Hearthwild" | 1 | Done |
-| HW-144 | Bring docs and `package.json` in line with the MIT license (#30) | 1 | In review |
-| HW-145 | CI: test on Node 22 and 26; setup-node v7 (replaces Renovate #24) | 1 | In review |
+| HW-144 | Bring docs and `package.json` in line with the MIT license (#30) | 1 | Done |
+| HW-145 | CI: test on Node 22 and 26; setup-node v7 (replaces Renovate #24) | 1 | Done |
 
 **Committed:** 9 points
 
@@ -33,7 +33,8 @@
 - **2026-12-01:** HW-137 built. Tests caught a crash: the caravan message read the free-edition settings in the full game too. Fixed. 141 tests pass.
 
 ## Review
-*(At the end of the sprint.)*
+- **2026-12-01:** PR #31 merged; v0.26.0 released (9 downloads). All 9 points done. The PO also asked for the PRs to be merged directly from now on, and picked a new name, Wayhallow (Sprint 17).
 
 ## Retrospective
-*(At the end of the sprint.)*
+- **Went well:** the tests caught a crash in the full game that only the free-edition change could cause (a message reading free-edition settings).
+- **To improve:** the trailer's source captures were lost when the workspace was reset. The trailer tools now live in `tools/trailer/` and build from the screenshots in the repo.

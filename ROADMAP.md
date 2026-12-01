@@ -1,4 +1,4 @@
-# Hearthwild MMORPG roadmap
+# Wayhallow MMORPG roadmap
 
 The user's target is an independent game that follows familiar classic MMO play closely: classes, numbered abilities, leveling and skill unlocks, quest NPCs, local quest objectives, loot, gear progression, factions and communication, eventually dungeons, raids, bosses and guilds. These are enduring requirements; a small prototype must not be represented as their completion. All implementation and assets must remain original or independently licensed.
 

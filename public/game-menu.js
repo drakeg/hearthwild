@@ -16,7 +16,7 @@ export function gameMenu({
   const d = el("dialog");
   d.id = "game-menu";
   d.setAttribute("aria-label", "Game menu");
-  const h = el("h2", "Hearthwild"),
+  const h = el("h2", "Wayhallow"),
     note = el("p", "The online world continues while this menu is open.");
   d.append(h, note);
   const button = (text, fn) => {
