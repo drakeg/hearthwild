@@ -1,5 +1,5 @@
 // Content for the wider world: zone gear tiers, abilities to level 20, the Outer Ring (levels 20–30), and each town's
-// quest givers and quest chains. All names and text are original to Hearthwild.
+// quest givers and quest chains. All names and text are original to Wayhallow.
 import { TOWNS } from "../public/terrain.js";
 import { DUNGEONS } from "../public/dungeon-layout.js";
 

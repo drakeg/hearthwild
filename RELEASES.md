@@ -1,6 +1,6 @@
 # Releases and versioning
 
-Hearthwild uses [Semantic Versioning](https://semver.org/). Until 1.0 the game is in early development: a **minor** version (0.N.0) is one sprint's release; a **patch** (0.N.1) fixes a released bug. 1.0.0 will mean a stable save format and server protocol that later versions must keep loading.
+Wayhallow uses [Semantic Versioning](https://semver.org/). Until 1.0 the game is in early development: a **minor** version (0.N.0) is one sprint's release; a **patch** (0.N.1) fixes a released bug. 1.0.0 will mean a stable save format and server protocol that later versions must keep loading.
 
 ## How a release happens
 

@@ -1,6 +1,6 @@
-# How Hearthwild is built: our Agile process
+# How Wayhallow is built: our Agile process
 
-Hearthwild is developed in short **sprints**. Each sprint has a goal, a set of stories pulled from a prioritized **backlog**, and ends with a **review** (a release) and a **retrospective**. Everything is written down here, in Git, next to the code it describes.
+Wayhallow is developed in short **sprints**. Each sprint has a goal, a set of stories pulled from a prioritized **backlog**, and ends with a **review** (a release) and a **retrospective**. Everything is written down here, in Git, next to the code it describes.
 
 ## Roles
 

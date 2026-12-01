@@ -1,4 +1,4 @@
-// Combat tuning shared by the world simulation. All numbers are original to Hearthwild.
+// Combat tuning shared by the world simulation. All numbers are original to Wayhallow.
 import { levelAt, subzoneAt, zoneAt } from "../public/world-config.js";
 
 export const MELEE_RANGE = 3.2;

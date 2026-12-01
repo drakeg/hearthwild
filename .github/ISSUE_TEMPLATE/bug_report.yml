@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Hearthwild isn't working right.
+description: Something in Wayhallow isn't working right.
 labels: [bug]
 body:
   - type: input

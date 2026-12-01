@@ -1,12 +1,12 @@
 # Terms of use
 
-*Draft for review: 2026-11-20. Have it checked by a lawyer before Hearthwild offers paid or hosted services.*
+*Draft for review: 2026-11-20. Have it checked by a lawyer before Wayhallow offers paid or hosted services.*
 
-These terms cover playing on a Hearthwild world run by the project. **Worlds run by someone else** follow their host's rules; the software is theirs to run under its license (below).
+These terms cover playing on a Wayhallow world run by the project. **Worlds run by someone else** follow their host's rules; the software is theirs to run under its license (below).
 
 ## The software
 
-Hearthwild is open source under the **MIT License** ([LICENSE](LICENSE)). You may use, change and share it under that license. It comes **with no warranty**: it's a game in early development, and saves, balance and features can change.
+Wayhallow is open source under the **MIT License** ([LICENSE](LICENSE)). You may use, change and share it under that license. It comes **with no warranty**: it's a game in early development, and saves, balance and features can change.
 
 ## Your account
 
@@ -30,7 +30,7 @@ You keep whatever rights you have in what you write (chat, letters, names). You 
 
 ## Purchases and support
 
-Hearthwild is free to download and play. If paid editions, hosted worlds or supporter rewards are offered later, their prices and refund terms will be shown before you pay, and these terms will be updated first.
+Wayhallow is free to download and play. If paid editions, hosted worlds or supporter rewards are offered later, their prices and refund terms will be shown before you pay, and these terms will be updated first.
 
 ## Availability and liability
 

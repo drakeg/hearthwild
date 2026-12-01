@@ -51,7 +51,8 @@ export function publicAssets(dir = root) {
   return found;
 }
 const assets = publicAssets();
-export function createGameServer({ demo = process.env.HEARTHWILD_DEMO === "1", dataDir = resolve("data"), tls } = {}) {
+// WAYHALLOW_* settings are the current names; the HEARTHWILD_* ones from before the rename still work.
+export function createGameServer({ demo = (process.env.WAYHALLOW_DEMO ?? process.env.HEARTHWILD_DEMO) === "1", dataDir = resolve("data"), tls } = {}) {
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const file = join(dataDir, "world.json");
   const lock = join(dataDir, "server.lock");
@@ -73,7 +74,7 @@ export function createGameServer({ demo = process.env.HEARTHWILD_DEMO === "1", d
       else throw e;
     }
     if (alive)
-      throw Error("Another Hearthwild server is using this save folder.");
+      throw Error("Another Wayhallow server is using this save folder.");
     unlinkSync(lock);
   }
   const fd = openSync(lock, "wx", 0o600);
@@ -410,7 +411,7 @@ if (
   const port = Number(process.env.PORT ?? 4180),
     host = process.env.HOST ?? "127.0.0.1";
   app.server.listen(port, host, () =>
-    console.log(`Hearthwild is ready at http://${host}:${port}`),
+    console.log(`Wayhallow is ready at http://${host}:${port}`),
   );
   for (const signal of ["SIGINT", "SIGTERM"])
     process.once(signal, async () => {

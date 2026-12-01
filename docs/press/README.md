@@ -1,12 +1,12 @@
-# Hearthwild press kit
+# Wayhallow press kit
 
-Everything here may be used to write about, stream or share Hearthwild. Screenshots and the trailer are real in-game captures.
+Everything here may be used to write about, stream or share Wayhallow. Screenshots and the trailer are real in-game captures.
 
 ## Fact sheet
 
 | | |
 |---|---|
-| **Game** | Hearthwild |
+| **Game** | Wayhallow |
 | **Genre** | Online fantasy role-playing game, small-group multiplayer |
 | **Developer** | Greg ([@drakeg](https://github.com/drakeg)) and contributors |
 | **Status** | Early access, free edition available |
@@ -21,13 +21,13 @@ Everything here may be used to write about, stream or share Hearthwild. Screensh
 
 **One line:** An original online fantasy RPG for you and your friends: host your own world, or join theirs.
 
-**Short (about 50 words):** Hearthwild is an online fantasy role-playing game made for groups of friends. Pick one of four classes, quest across nine zones to level 30, and take on nine dungeons, two ten-player raids and a colossus that roams the world. Host it on your own computer in one click, or join a friend's.
+**Short (about 50 words):** Wayhallow is an online fantasy role-playing game made for groups of friends. Pick one of four classes, quest across nine zones to level 30, and take on nine dungeons, two ten-player raids and a colossus that roams the world. Host it on your own computer in one click, or join a friend's.
 
-**Long (about 150 words):** Hearthwild is an original online fantasy RPG built for the people you already play with. Make a Warrior, Rogue, Warlock or Druid of the Dawnward or the Mossbound, and set out from Wayfarer's Camp in the Stillwood. Nine zones stretch out from there, from amber downs and frozen vales to the lava fields and fallen stars of the Outer Ring.
+**Long (about 150 words):** Wayhallow is an original online fantasy RPG built for the people you already play with. Make a Warrior, Rogue, Warlock or Druid of the Dawnward or the Mossbound, and set out from Wayfarer's Camp in the Stillwood. Nine zones stretch out from there, from amber downs and frozen vales to the lava fields and fallen stars of the Outer Ring.
 
 Group up for nine dungeons, each one your group's own copy, with bosses whose attacks you dodge and whose spells you interrupt. At level 28, gather ten friends for the Sundered Spire or the Molten Crown. When Gharrowmaw, the Wandering Colossus, wakes, the whole world hears.
 
-Between adventures, there are herbalism, alchemy, mining and blacksmithing, plus guilds, mail, face-to-face trading and 25 achievements. The desktop app runs its own server, so anyone can host a world for friends. Hearthwild is open source.
+Between adventures, there are herbalism, alchemy, mining and blacksmithing, plus guilds, mail, face-to-face trading and 25 achievements. The desktop app runs its own server, so anyone can host a world for friends. Wayhallow is open source.
 
 ## Features
 
@@ -43,11 +43,11 @@ Between adventures, there are herbalism, alchemy, mining and blacksmithing, plus
 
 | File | What |
 |---|---|
-| [`hearthwild-trailer.mp4`](hearthwild-trailer.mp4) | Trailer: 65 seconds, 1280×720, 30 fps, H.264 with an original synthesized soundtrack |
+| [`wayhallow-trailer.mp4`](wayhallow-trailer.mp4) | Trailer: 61 seconds, 1280×720, 30 fps, H.264 with an original synthesized soundtrack |
 | [`screenshots/`](screenshots/) | 11 screenshots at 1280×720 (JPEG), named by place: Wayfarer’s Camp, five zones, the Cinderforge, the Molten Crown raid, achievements, the map |
-| [`hearthwild-wordmark.png`](hearthwild-wordmark.png) | The wordmark on a transparent background |
+| [`wayhallow-wordmark.png`](wayhallow-wordmark.png) | The wordmark on a transparent background |
 
-All media are original, captured from the game, and may be used freely to cover or promote Hearthwild.
+All media are original, captured from the game, and may be used freely to cover or promote Wayhallow.
 
 ## Contact
 

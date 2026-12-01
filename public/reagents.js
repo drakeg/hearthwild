@@ -1,4 +1,4 @@
-// Herbs (reagents) of Hearthwild: one native to each zone, plus Starleaf, which also grows on the
+// Herbs (reagents) of Wayhallow: one native to each zone, plus Starleaf, which also grows on the
 // edges of the first zones. Shared by the server (placement, gathering, prices) and the client
 // (plant colours, bags, map).
 export const REAGENTS = {

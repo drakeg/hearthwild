@@ -1,5 +1,5 @@
 name: Idea / story
-description: Suggest something new for Hearthwild.
+description: Suggest something new for Wayhallow.
 labels: [idea]
 body:
   - type: textarea

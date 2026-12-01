@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Hearthwild is a friendly place to make a game together. Everyone who takes part — in issues, pull requests, discussions, or in game worlds run for the project — is expected to follow this code.
+Wayhallow is a friendly place to make a game together. Everyone who takes part — in issues, pull requests, discussions, or in game worlds run for the project — is expected to follow this code.
 
 ## Expected behaviour
 

@@ -1,12 +1,12 @@
-# Contributing to Hearthwild
+# Contributing to Wayhallow
 
-Thanks for wanting to help build Hearthwild! This guide covers the ground rules, how to set up the game, and how a change goes from an idea to a release.
+Thanks for wanting to help build Wayhallow! This guide covers the ground rules, how to set up the game, and how a change goes from an idea to a release.
 
-> **Licensing:** Hearthwild is open source under the [MIT License](LICENSE). By submitting a pull request, you agree that your contribution is licensed under the same terms. Assets you add must be CC0 or CC-BY (see the ground rules).
+> **Licensing:** Wayhallow is open source under the [MIT License](LICENSE). By submitting a pull request, you agree that your contribution is licensed under the same terms. Assets you add must be CC0 or CC-BY (see the ground rules).
 
 ## Ground rules
 
-1. **Everything must be original or openly licensed.** Hearthwild is its own game. Never add code, art, sound, names, maps, text or network protocols from another game, especially commercial MMOs. Third-party assets must be **CC0 or CC-BY**, and each one must be listed in [`public/models/CREDITS.md`](public/models/CREDITS.md) with its source and license.
+1. **Everything must be original or openly licensed.** Wayhallow is its own game. Never add code, art, sound, names, maps, text or network protocols from another game, especially commercial MMOs. Third-party assets must be **CC0 or CC-BY**, and each one must be listed in [`public/models/CREDITS.md`](public/models/CREDITS.md) with its source and license.
 2. **Never touch a real save.** Don't commit or overwrite `data/world.json`, and never run tests against a live world. Tests make their own worlds in memory or in temporary folders.
 3. **The server is the authority.** The client asks; the server decides. Anything that changes the game (damage, loot, movement, gold) is checked on the server, and the client only shows the result.
 4. **Keep it dependency-free.** The game runs on Node.js 22+ and a browser with no `npm install`. Don't add runtime dependencies without discussing it in an issue first. The vendored copy of three.js in `public/vendor/` is the exception.
@@ -42,7 +42,7 @@ There's no build step: edit a file in `public/` or `server/` and reload. Every f
 
 ## How work flows
 
-Hearthwild uses a light Agile process; the details are in [`docs/agile/README.md`](docs/agile/README.md).
+Wayhallow uses a light Agile process; the details are in [`docs/agile/README.md`](docs/agile/README.md).
 
 1. **Find or propose an item.** Look at the [backlog](BACKLOG.md), or open an issue using the *Bug report* or *Idea / story* template. Every item gets an ID like `HW-123`.
 2. **Agree before building.** Comment on the issue to say you'd like to take it. The Product Owner (@drakeg) decides what goes into each sprint.

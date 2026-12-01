@@ -8,13 +8,13 @@ Sprints are one week. Each has a goal, committed stories from the [backlog](BACK
 
 | Sprint | Goal | Release | Status |
 |---|---|---|---|
-| [16](docs/agile/sprints/sprint-16.md) | The free edition (levels 1–10); trademark check; MIT docs | 0.26.0 | In progress |
+| [17](docs/agile/sprints/sprint-17.md) | Rename to Wayhallow | 0.27.0 | In progress |
 
 ## Planned
 
 | Sprint | Goal (draft, ordered by the Product Owner) |
 |---|---|
-| 17 | **New name** (HW-143), if the PO decides to rename: pick, check and apply it everywhere |
+| 18a | **Name follow-ups:** move the repository to `drakeg/wayhallow` (HW-146), check domains and an attorney's clearance (HW-147) |
 | 18 | **Paid edition, part 1:** the polish pack's first pieces (HW-136): music and ambient sound, better lighting; creature models (HW-110) |
 | 19 | **Store launch** once the name and channel are settled (HW-124, HW-139), with the trailer and press kit |
 
@@ -22,6 +22,7 @@ Sprints are one week. Each has a goal, committed stories from the [backlog](BACK
 
 | Sprint | Goal | Release |
 |---|---|---|
+| [16](docs/agile/sprints/sprint-16.md) | The free edition (levels 1–10); trademark check; MIT docs | 0.26.0 |
 | [15](docs/agile/sprints/sprint-15.md) | Standards, free demo, README, privacy and terms, trailer | 0.25.0–0.25.1 |
 | [14](docs/agile/sprints/sprint-14.md) | The Molten Crown, a second raid | 0.24.0 |
 | [13](docs/agile/sprints/sprint-13.md) | Achievements and titles | 0.23.0 |

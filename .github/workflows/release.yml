@@ -1,4 +1,4 @@
-# Builds Hearthwild for macOS, Windows and Linux and publishes a GitHub release
+# Builds Wayhallow for macOS, Windows and Linux and publishes a GitHub release
 # whenever the version in package.json changes on main (or when run by hand).
 # After a release, it also releases any earlier version a merge skipped: when stacked pull
 # requests merge together, the versions in between never got their own run (HW-101).
@@ -74,20 +74,20 @@ jobs:
           for pair in "arm64:Apple-Silicon" "x64:Intel"; do
             ARCH=${pair%%:*}; NAME=${pair##*:}
             node tools/pack.mjs darwin "$ARCH" dist
-            APP="dist/Hearthwild-darwin-$ARCH/Hearthwild.app"
+            APP="dist/Wayhallow-darwin-$ARCH/Wayhallow.app"
             codesign --force --deep --sign - "$APP"
             pkgbuild --component "$APP" --install-location /Applications \
-              --identifier com.hearthwild.game --version "$V" \
-              "release/Hearthwild-$V-Mac-$NAME.pkg"
+              --identifier com.wayhallow.game --version "$V" \
+              "release/Wayhallow-$V-Mac-$NAME.pkg"
             # The free demo (HW-122), for versions whose packager knows how to build it
             # (the catch-up job may be building an older version).
             if grep -q 'variant === "demo"' tools/pack.mjs; then
               node tools/pack.mjs darwin "$ARCH" dist demo
-              APP="dist/Hearthwild Demo-darwin-$ARCH/Hearthwild Demo.app"
+              APP="dist/Wayhallow Free-darwin-$ARCH/Wayhallow Free.app"
               codesign --force --deep --sign - "$APP"
               pkgbuild --component "$APP" --install-location /Applications \
-                --identifier com.hearthwild.demo --version "$V" \
-                "release/Hearthwild-Demo-$V-Mac-$NAME.pkg"
+                --identifier com.wayhallow.free --version "$V" \
+                "release/Wayhallow-Free-$V-Mac-$NAME.pkg"
             fi
           done
           ls -la release
@@ -113,26 +113,26 @@ jobs:
           V=${{ needs.check.outputs.version }}
           mkdir -p release
           node tools/pack.mjs win32 x64 dist
-          (cd dist && mv Hearthwild-win32-x64 Hearthwild && zip -qry "../release/Hearthwild-$V-Windows-x64.zip" Hearthwild)
+          (cd dist && mv Wayhallow-win32-x64 Wayhallow && zip -qry "../release/Wayhallow-$V-Windows-x64.zip" Wayhallow)
           node tools/pack.mjs linux x64 dist
-          (cd dist && mv Hearthwild-linux-x64 "hearthwild-$V" && tar -czf "../release/Hearthwild-$V-Linux-x64.tar.gz" "hearthwild-$V")
+          (cd dist && mv Wayhallow-linux-x64 "wayhallow-$V" && tar -czf "../release/Wayhallow-$V-Linux-x64.tar.gz" "wayhallow-$V")
           # The free demo (HW-122), for versions whose packager knows how to build it
           # (the catch-up job may be building an older version).
           DEMO=$(grep -q 'variant === "demo"' tools/pack.mjs && echo 1 || echo 0)
           if [ "$DEMO" = 1 ]; then
             node tools/pack.mjs win32 x64 dist demo
-            (cd dist && mv "Hearthwild Demo-win32-x64" "Hearthwild Demo" && zip -qry "../release/Hearthwild-Demo-$V-Windows-x64.zip" "Hearthwild Demo")
+            (cd dist && mv "Wayhallow Free-win32-x64" "Wayhallow Free" && zip -qry "../release/Wayhallow-Free-$V-Windows-x64.zip" "Wayhallow Free")
             node tools/pack.mjs linux x64 dist demo
-            (cd dist && mv "Hearthwild Demo-linux-x64" "hearthwild-demo-$V" && tar -czf "../release/Hearthwild-Demo-$V-Linux-x64.tar.gz" "hearthwild-demo-$V")
+            (cd dist && mv "Wayhallow Free-linux-x64" "wayhallow-free-$V" && tar -czf "../release/Wayhallow-Free-$V-Linux-x64.tar.gz" "wayhallow-free-$V")
           fi
           # Smoke test: the bundled runtime starts the game server and reports this version.
-          cd "dist/hearthwild-$V"
-          ELECTRON_RUN_AS_NODE=1 timeout 60 ./hearthwild -e "import('./resources/app/server/http.js').then(async m=>{const a=m.createGameServer({dataDir:'/tmp/smoke'});a.server.listen(4329,'127.0.0.1',async()=>{const j=await (await fetch('http://127.0.0.1:4329/api/info')).json();console.log('smoke',j.version);process.exit(j.version==='$V'?0:1)})})"
+          cd "dist/wayhallow-$V"
+          ELECTRON_RUN_AS_NODE=1 timeout 60 ./wayhallow -e "import('./resources/app/server/http.js').then(async m=>{const a=m.createGameServer({dataDir:'/tmp/smoke'});a.server.listen(4329,'127.0.0.1',async()=>{const j=await (await fetch('http://127.0.0.1:4329/api/info')).json();console.log('smoke',j.version);process.exit(j.version==='$V'?0:1)})})"
           # The demo package carries its demo marker, and its server runs as the demo.
           if [ "$DEMO" = 1 ]; then
-          test -f "../hearthwild-demo-$V/resources/app/demo.json"
-          cd "../hearthwild-demo-$V"
-          HEARTHWILD_DEMO=1 ELECTRON_RUN_AS_NODE=1 timeout 60 ./hearthwild-demo -e "import('./resources/app/server/http.js').then(async m=>{const a=m.createGameServer({dataDir:'/tmp/smoke-demo'});a.server.listen(4330,'127.0.0.1',async()=>{const j=await (await fetch('http://127.0.0.1:4330/api/info')).json();console.log('demo smoke',j.demo);process.exit(j.demo===true?0:1)})})"
+          test -f "../wayhallow-free-$V/resources/app/demo.json"
+          cd "../wayhallow-free-$V"
+          HEARTHWILD_DEMO=1 ELECTRON_RUN_AS_NODE=1 timeout 60 ./wayhallow-free -e "import('./resources/app/server/http.js').then(async m=>{const a=m.createGameServer({dataDir:'/tmp/smoke-demo'});a.server.listen(4330,'127.0.0.1',async()=>{const j=await (await fetch('http://127.0.0.1:4330/api/info')).json();console.log('demo smoke',j.demo);process.exit(j.demo===true?0:1)})})"
           fi
       - uses: actions/upload-artifact@v7
         with:
@@ -161,7 +161,7 @@ jobs:
           # Replace any half-finished draft left by an earlier attempt.
           gh release delete "v$V" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
           gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$TARGET" \
-            --title "Hearthwild $V — ${TITLE:-Release}" --notes-file notes.md release/*
+            --title "Wayhallow $V — ${TITLE:-Release}" --notes-file notes.md release/*
 
   # Releases any version with a CHANGELOG entry but no GitHub Release, each from the commit
   # that set that version in package.json.
