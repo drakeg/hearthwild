@@ -38,4 +38,4 @@ Worlds run by the project are provided as they are, and may be down, reset or sh
 
 ## Changes
 
-Changes are listed in [CHANGELOG.md](CHANGELOG.md). Continuing to play after a change means you accept it. Questions: [open an issue](https://github.com/drakeg/hearthwild/issues).
+Changes are listed in [CHANGELOG.md](CHANGELOG.md). Continuing to play after a change means you accept it. Questions: [open an issue](https://github.com/drakeg/wayhallow/issues).

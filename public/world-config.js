@@ -55,7 +55,7 @@ export const FREE_EDITION = {
   maxLevel: 10,
   professionCap: 50,
   dungeons: ["hollow-crypt", "harrow-barrow"],
-  fullGameUrl: "https://github.com/drakeg/hearthwild/releases/latest",
+  fullGameUrl: "https://github.com/drakeg/wayhallow/releases/latest",
 };
 // The older name, from when the free build was a Stillwood-only demo.
 export const DEMO = FREE_EDITION;

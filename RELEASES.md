@@ -6,7 +6,7 @@ Wayhallow uses [Semantic Versioning](https://semver.org/). Until 1.0 the game is
 
 1. The sprint's last pull request bumps `version` in `package.json` and adds a `## 0.N.0 — Name (Sprint NN)` section at the top of [CHANGELOG.md](CHANGELOG.md).
 2. The Product Owner reviews and merges it to `main`.
-3. The [Release workflow](.github/workflows/release.yml) sees the new version, runs the tests, builds the desktop app for every system, and publishes a [GitHub Release](https://github.com/drakeg/hearthwild/releases) tagged `v0.N.0` with the CHANGELOG section as its notes:
+3. The [Release workflow](.github/workflows/release.yml) sees the new version, runs the tests, builds the desktop app for every system, and publishes a [GitHub Release](https://github.com/drakeg/wayhallow/releases) tagged `v0.N.0` with the CHANGELOG section as its notes:
    - macOS installers (`.pkg`) for Apple Silicon and Intel,
    - Windows 64-bit (`.zip`),
    - Linux 64-bit (`.tar.gz`),
@@ -29,4 +29,4 @@ Ship a patch (0.N.1) with the fix. Never move or delete a published tag. Securit
 
 ## History
 
-Every release and its notes: [CHANGELOG.md](CHANGELOG.md) and [GitHub Releases](https://github.com/drakeg/hearthwild/releases).
+Every release and its notes: [CHANGELOG.md](CHANGELOG.md) and [GitHub Releases](https://github.com/drakeg/wayhallow/releases).
