@@ -8,13 +8,13 @@ Sprints are one week. Each has a goal, committed stories from the [backlog](BACK
 
 | Sprint | Goal | Release | Status |
 |---|---|---|---|
-| [18](docs/agile/sprints/sprint-18.md) | Sound: music, ambience, effects | 0.28.0 | In progress |
+| [18](docs/agile/sprints/sprint-18.md) | Sound: music, ambience, effects | 0.28.0 | Done |
 
 ## Planned
 
 | Sprint | Goal (draft, ordered by the Product Owner) |
 |---|---|
-| 18a | **Name follow-ups:** move the repository to `drakeg/wayhallow` (HW-146), check domains and an attorney's clearance (HW-147) |
+| 18a | **Name follow-ups:** check domains and an attorney's clearance (HW-147) |
 | 19 | **Paid edition, part 2:** better lighting and skies; creature models (HW-110) |
 | 19 | **Store launch** once the name and channel are settled (HW-124, HW-139), with the trailer and press kit |
 

@@ -8,7 +8,7 @@
 |---|---|---|---|
 | HW-148 | Music, ambient sound and sound effects, all generated in the browser | 8 | Done ([PR #33](https://github.com/drakeg/wayhallow/pull/33)) |
 | HW-149 | Bug: the character-name field's validation pattern was invalid, so browsers ignored it | 1 | Done ([PR #33](https://github.com/drakeg/wayhallow/pull/33)) |
-| HW-146 | Rename the repository to `drakeg/wayhallow` (PO approved 2026-12-02) | 1 | In review |
+| HW-146 | Rename the repository to `drakeg/wayhallow` (PO approved 2026-12-02) | 1 | Done ([PR #34](https://github.com/drakeg/wayhallow/pull/34)) |
 
 **Committed:** 9 points
 
@@ -28,8 +28,13 @@
 - **2026-12-02:** a 70-second sound sample is in the press kit, and the trailer now uses the game's own music.
 - **2026-12-02:** PR #33 merged. HW-146: links, badges, the desktop app's allowed links (old addresses still accepted) and the trailer's end card now use `drakeg/wayhallow`. The repository is renamed right after this PR merges, and GitHub redirects the old address.
 
+- **2026-12-02:** PR #34 merged. The Product Owner renamed the repository on GitHub (the API refuses settings changes from the agent). The old `drakeg/hearthwild` address redirects (HTTP 301), and clones and the API work at the new address. v0.28.0 published with all 9 downloads.
+
 ## Review
-*(At the end of the sprint.)*
+- **Delivered:** 10 of 10 points. Wayhallow has music, ambience and effects in every zone, with volume settings; the name field's check works again; the project lives at `drakeg/wayhallow`.
+- **Release:** [v0.28.0](https://github.com/drakeg/wayhallow/releases/tag/v0.28.0), full and free editions for macOS (Apple Silicon and Intel), Windows and Linux.
 
 ## Retrospective
-*(At the end of the sprint.)*
+- **Went well:** keeping the composer pure and seeded made sound testable without speakers; rendering offline caught levels that were far too quiet before anyone heard them.
+- **To improve:** repository settings can't be changed from the agent's session, so steps like a rename go to the Product Owner up front, with the exact clicks.
+- **Action:** HW-141 (world boss on a real graphics card) still needs a check on the Product Owner's Mac.
