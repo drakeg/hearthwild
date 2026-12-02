@@ -6,7 +6,7 @@
 
 | ID | Story | Points | Status |
 |---|---|---|---|
-| HW-143 | Rename the game to Wayhallow | 5 | In review |
+| HW-143 | Rename the game to Wayhallow | 5 | Done |
 
 **Committed:** 5 points
 
@@ -23,7 +23,8 @@
 - **2026-12-01:** renamed across 33 files, with internal identifiers protected. Tests cover the desktop migration (it copies the world, settings and sign-ins, skips locks, keeps a backup and runs once) and the old settings. 143 tests pass. The trailer, wordmark and title cards were rebuilt with `tools/trailer/assemble.sh` (61 seconds; the Sundered Spire shot was lost with the old workspace, so it was dropped).
 
 ## Review
-*(At the end of the sprint.)*
+- **2026-12-01:** PR #32 merged; v0.27.0 released as "Wayhallow 0.27.0" with `Wayhallow-…` and `Wayhallow-Free-…` downloads for every system. All 5 points done.
 
 ## Retrospective
-*(At the end of the sprint.)*
+- **Went well:** protecting internal identifiers and testing the folder migration kept the rename safe for existing players.
+- **To improve:** a blanket find-and-replace also rewrote the old names inside the migration code. Review the diff for places where an old name must stay.

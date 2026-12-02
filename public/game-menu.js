@@ -12,6 +12,7 @@ export function gameMenu({
   camera,
   getCamera,
   graphics,
+  sound,
 }) {
   const d = el("dialog");
   d.id = "game-menu";
@@ -91,6 +92,23 @@ export function gameMenu({
       status.textContent = "Graphics setting saved. It applies the next time the world loads.";
     };
     d.append(gl, gs);
+  }
+  // Sound (HW-148): one slider per part of the mix, saved in this browser.
+  if (sound) {
+    for (const [key, text] of [
+      ["master", "Volume"],
+      ["music", "Music"],
+      ["ambience", "Ambient sound"],
+      ["effects", "Sound effects"],
+    ]) {
+      const l = el("label", text),
+        r = el("input");
+      Object.assign(r, { type: "range", min: "0", max: "1", step: "0.05", id: `volume-${key}` });
+      l.htmlFor = r.id;
+      r.value = String(sound.get()[key]);
+      r.oninput = () => sound.set(key, Number(r.value));
+      d.append(l, r);
+    }
   }
   const q = button("Quit game", () => quit());
   q.title = "Quit the desktop app; in a browser this returns to sign-in.";

@@ -1,3 +1,15 @@
+## 0.28.0 — Sound (Sprint 18)
+
+- **Wayhallow has sound** (HW-148). Until now the game was silent.
+  - **Music** is composed by the game as you play. Every zone has its own mood (the Stillwood bright and warm, Frostmere cold and spacious, the Emberwaste dark), dungeons and raids sound darker, and a drumbeat rises when you're in combat. Moving between zones crossfades the music.
+  - **Ambient sound** for each place: birdsong in the woods and downs, wind on the peaks and dunes, crickets and frogs in the marsh, a rumble near the lava, dripping water underground.
+  - **Sound effects** for your swings and spells, being hit, a creature falling, gold and loot, quests, levelling up, achievements, boss warnings and death.
+  - **Volume, music, ambient sound and effects** each have a slider in the game menu (**Esc**). Sound starts with your first click or key press.
+  - Every sound is made in code; there are no recordings or licensed assets.
+- **Fix** (HW-149): the character-name field's check works again in current browsers.
+- **Press kit:** a 70-second sound sample, and the trailer now uses the game's own music.
+- A hundred and forty-eight checks, including new tests for the music (every note in its key, repeatable seeds), the effects and the volume settings.
+
 ## 0.27.0 — Wayhallow (Sprint 17)
 
 - **Hearthwild is now Wayhallow** (HW-143). Another game already uses the old name, so the game has a new one before it goes on sale. You'll see it on the opening screen, in the window and app names, the downloads (`Wayhallow-…` and `Wayhallow-Free-…`), the Server Manager, the docs, the press kit and the trailer.

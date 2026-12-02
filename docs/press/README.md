@@ -43,7 +43,8 @@ Between adventures, there are herbalism, alchemy, mining and blacksmithing, plus
 
 | File | What |
 |---|---|
-| [`wayhallow-trailer.mp4`](wayhallow-trailer.mp4) | Trailer: 61 seconds, 1280×720, 30 fps, H.264 with an original synthesized soundtrack |
+| [`wayhallow-trailer.mp4`](wayhallow-trailer.mp4) | Trailer: 61 seconds, 1280×720, 30 fps, H.264, scored with the game's own generated music |
+| [`wayhallow-sound-sample.mp3`](wayhallow-sound-sample.mp3) | 70 seconds of the game's generated music and ambient sound: the Stillwood, Frostmere, the Marsh, Starfall Reach, combat in the Emberwaste, and a dungeon |
 | [`screenshots/`](screenshots/) | 11 screenshots at 1280×720 (JPEG), named by place: Wayfarer’s Camp, five zones, the Cinderforge, the Molten Crown raid, achievements, the map |
 | [`wayhallow-wordmark.png`](wayhallow-wordmark.png) | The wordmark on a transparent background |
 
