@@ -304,11 +304,13 @@ async function launch() {
   // Only the game's own source-code link may leave the app, and it opens in the system browser.
   win.webContents.setWindowOpenHandler(({ url }) => {
     const external = [
-      "https://github.com/drakeg/hearthwild",
-      "https://github.com/drakeg/hearthwild/releases/latest",
-      "https://github.com/drakeg/hearthwild/blob/main/PRIVACY.md",
-      "https://github.com/drakeg/hearthwild/blob/main/TERMS.md",
+      "https://github.com/drakeg/wayhallow",
+      "https://github.com/drakeg/wayhallow/releases/latest",
+      "https://github.com/drakeg/wayhallow/blob/main/PRIVACY.md",
+      "https://github.com/drakeg/wayhallow/blob/main/TERMS.md",
     ];
+    // Servers still running an older version link to the repository's previous address.
+    external.push(...external.map((u) => u.replace("/wayhallow", "/hearthwild")));
     if (external.includes(url)) shell.openExternal(url);
     return { action: "deny" };
   });

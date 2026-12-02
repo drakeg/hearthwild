@@ -16,7 +16,7 @@ Thanks for wanting to help build Wayhallow! This guide covers the ground rules, 
 ## Setting up
 
 ```sh
-git clone https://github.com/drakeg/hearthwild.git
+git clone https://github.com/drakeg/wayhallow.git
 cd hearthwild
 npm start            # http://127.0.0.1:4180 (needs Node.js 22+)
 npm test             # all automated tests

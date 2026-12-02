@@ -33,7 +33,7 @@ const caps = {
 };
 const cards = {
   title: `<div class="card over"><h1>${NAME}</h1><div class="rule"></div><p>An original online fantasy RPG</p></div>`,
-  end: `<div class="card"><h1>${NAME}</h1><div class="rule"></div><p>Free edition for macOS, Windows and Linux</p><div class="cta">github.com/drakeg/hearthwild</div><small>Open source · MIT · Early access</small></div>`,
+  end: `<div class="card"><h1>${NAME}</h1><div class="rule"></div><p>Free edition for macOS, Windows and Linux</p><div class="cta">github.com/drakeg/wayhallow</div><small>Open source · MIT · Early access</small></div>`,
 };
 (async () => {
   const b = await chromium.launch();

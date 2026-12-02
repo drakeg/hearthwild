@@ -30,7 +30,7 @@ Wayhallow collects as little as it can. This policy covers the Wayhallow game, t
 
 ## Your choices
 
-- To see, correct or delete your account and characters, ask the host of your world. On a world run by the project, open an issue at [github.com/drakeg/hearthwild/issues](https://github.com/drakeg/hearthwild/issues) (don't post personal details there) or contact the maintainer through GitHub. We'll reply within 30 days.
+- To see, correct or delete your account and characters, ask the host of your world. On a world run by the project, open an issue at [github.com/drakeg/wayhallow/issues](https://github.com/drakeg/wayhallow/issues) (don't post personal details there) or contact the maintainer through GitHub. We'll reply within 30 days.
 - Children under 13 shouldn't make an account on a world run by the project.
 
 ## Security

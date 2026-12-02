@@ -14,8 +14,8 @@ Everything here may be used to write about, stream or share Wayhallow. Screensho
 | **Players** | Solo, groups of 5, raids of 10; a world is sized for a group of friends |
 | **Price** | Free edition; paid edition planned (see [editions](../business/editions.md)) |
 | **License** | Open source, MIT License |
-| **Website** | [github.com/drakeg/hearthwild](https://github.com/drakeg/hearthwild) |
-| **Download** | [Latest release](https://github.com/drakeg/hearthwild/releases/latest) |
+| **Website** | [github.com/drakeg/wayhallow](https://github.com/drakeg/wayhallow) |
+| **Download** | [Latest release](https://github.com/drakeg/wayhallow/releases/latest) |
 
 ## Descriptions
 
@@ -52,4 +52,4 @@ All media are original, captured from the game, and may be used freely to cover 
 
 ## Contact
 
-Open an issue at [github.com/drakeg/hearthwild/issues](https://github.com/drakeg/hearthwild/issues), or reach the developer through [GitHub](https://github.com/drakeg).
+Open an issue at [github.com/drakeg/wayhallow/issues](https://github.com/drakeg/wayhallow/issues), or reach the developer through [GitHub](https://github.com/drakeg).
