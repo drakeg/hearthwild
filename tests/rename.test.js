@@ -34,6 +34,30 @@ test("the first Wayhallow launch copies the Hearthwild folder and keeps it as a 
   rmSync(appData, { recursive: true, force: true });
 });
 
+test("the world still comes across when a Wayhallow folder already exists (HW-150)", () => {
+  const appData = mkdtempSync(join(tmpdir(), "wayhallow-rename-")),
+    old = join(appData, "Hearthwild"),
+    now = join(appData, "Wayhallow");
+  mkdirSync(join(old, "server"), { recursive: true });
+  writeFileSync(join(old, "server", "world.json"), '{"players":["greg"]}');
+  writeFileSync(join(old, "server-config.json"), '{"port":4180}');
+  mkdirSync(join(now, "Crashpad"), { recursive: true });
+  writeFileSync(join(now, "server-config.json"), '{"port":5000}');
+  assert.equal(migrateUserData(appData, "Hearthwild", "Wayhallow"), true);
+  assert.equal(readFileSync(join(now, "server", "world.json"), "utf8"), '{"players":["greg"]}', "the world");
+  assert.equal(readFileSync(join(now, "server-config.json"), "utf8"), '{"port":5000}', "files already there are kept");
+  // A world already in the new folder is never replaced.
+  const other = mkdtempSync(join(tmpdir(), "wayhallow-rename-"));
+  mkdirSync(join(other, "Hearthwild", "server"), { recursive: true });
+  mkdirSync(join(other, "Wayhallow", "server"), { recursive: true });
+  writeFileSync(join(other, "Hearthwild", "server", "world.json"), '{"players":["old"]}');
+  writeFileSync(join(other, "Wayhallow", "server", "world.json"), '{"players":["new"]}');
+  assert.equal(migrateUserData(other, "Hearthwild", "Wayhallow"), false);
+  assert.equal(readFileSync(join(other, "Wayhallow", "server", "world.json"), "utf8"), '{"players":["new"]}');
+  rmSync(appData, { recursive: true, force: true });
+  rmSync(other, { recursive: true, force: true });
+});
+
 test("old HEARTHWILD_ settings still work after the rename", async () => {
   const { createGameServer } = await import("../server/http.js");
   const dir = mkdtempSync(join(tmpdir(), "wayhallow-env-"));
