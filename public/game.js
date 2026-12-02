@@ -46,6 +46,7 @@ import {
   facingAngle,
 } from "./controls.js";
 import { createPredictor } from "./prediction.js";
+import { dayPhase, skyAt, createSkyDome } from "./sky.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("world");
 const scene = new THREE.Scene();
@@ -81,6 +82,13 @@ Object.assign(sun.shadow.camera, {
 sun.shadow.bias = -0.0008;
 scene.add(sun);
 scene.add(sun.target);
+// The sky dome and the day's light outdoors (HW-152); updated with each zone's air.
+const skyDome = createSkyDome(THREE);
+scene.add(skyDome);
+let lightDir = [-0.6, 0.7, -0.36];
+const hemiDay = new THREE.Color("#cfe4ff"),
+  hemiTint = new THREE.Color(),
+  zenithC = new THREE.Color();
 const materials = new Map();
 function mat(color) {
   if (!materials.has(color))
@@ -134,9 +142,25 @@ function outdoorAir(x, z) {
     for (const [id, a] of Object.entries(AIR)) if (w[id] > 0) airB.add(new THREE.Color(a[key]).multiplyScalar(w[id] / total));
     return airA.lerp(airB, total);
   };
-  scene.background.copy(blend(OUTDOOR.bg, "bg"));
-  scene.fog.color.copy(blend(OUTDOOR.fog, "fog"));
-  sun.color.copy(blend(OUTDOOR.sun[0], "sun"));
+  // Time of day, from the server's clock so everyone shares it.
+  const sky = skyAt(dayPhase(window.__skyTime ?? combatUi.serverNow())),
+    tint = new THREE.Color().setRGB(...sky.tint);
+  zenithC.copy(blend(OUTDOOR.bg, "bg")).multiply(tint).multiplyScalar(0.8).lerp(new THREE.Color().setRGB(...sky.zenith), 0.65);
+  scene.fog.color.copy(blend(OUTDOOR.fog, "fog")).multiply(tint);
+  scene.background.copy(scene.fog.color);
+  sun.color.copy(blend(OUTDOOR.sun[0], "sun")).multiply(new THREE.Color().setRGB(...sky.sun));
+  sun.intensity = sky.sunIntensity;
+  hemiTint.setRGB(...sky.tint.map((v) => 0.45 + 0.55 * v));
+  hemi.color.copy(hemiDay).multiply(hemiTint);
+  hemi.intensity = sky.hemiIntensity;
+  lightDir = sky.light;
+  const u = skyDome.userData.uniforms;
+  u.horizon.value.copy(scene.fog.color);
+  u.zenith.value.copy(zenithC);
+  u.lightDir.value.set(...sky.light);
+  u.lightColor.value.copy(sun.color);
+  u.isDay.value = sky.day ? 1 : 0;
+  u.stars.value = sky.stars;
   let density = OUTDOOR.density;
   for (const [id, a] of Object.entries(AIR)) density += (a.density - OUTDOOR.density) * w[id];
   scene.fog.density = density;
@@ -149,6 +173,7 @@ function switchZone(instance) {
   dungeon = inside ? dungeonFor(instance) : null;
   const look = inside ? (dungeon.theme.indoor ?? INDOOR) : OUTDOOR;
   worldRoot.visible = !inside;
+  skyDome.visible = !inside;
   dungeon?.setActive(true);
   setIndoors(inside);
   scene.background.set(look.bg);
@@ -2258,7 +2283,8 @@ function render() {
       center = p
         ? p.position
         : new THREE.Vector3(state.self.x, 0, state.self.z);
-    sun.position.set(center.x - 30, center.y + 35, center.z - 18);
+    if (state.self.instance) sun.position.set(center.x - 30, center.y + 35, center.z - 18);
+    else sun.position.set(center.x + lightDir[0] * 50, center.y + lightDir[1] * 50, center.z + lightDir[2] * 50);
     sun.target.position.copy(center);
     if (
       cameraMode === "follow" &&
@@ -2382,6 +2408,7 @@ function render() {
             ? "Approaching Starleaf · gathering on arrival…"
             : "Approaching to interact…"
           : "";
+  skyDome.position.copy(camera.position);
   renderer.render(scene, camera);
 }
 const combatUi = createCombatUi({

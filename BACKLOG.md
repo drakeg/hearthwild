@@ -18,7 +18,7 @@ Following the Mad Mallard standards, the **fastest realistic path to a paying cu
 |---|---|---|---|---|---|
 | HW-104 | Chore | Playtest both raids (the Sundered Spire and the Molten Crown) with real players, then tune boss health and damage | Dungeons & Raids | 3 | Backlog |
 | HW-105 | Chore | Measure frame rate on a real Mac and a modest Windows PC in the busiest zones; set a performance budget | Tech debt | 3 | Backlog |
-| HW-110 | Story | **New beast models** (CC0) to replace the recoloured foxes | Art | 5 | Backlog |
+| HW-110 | Story | **New beast models** (CC0) to replace the recoloured foxes | Art | 5 | Blocked (needs the CC0 packs supplied) |
 | HW-100 | Story | **A hosted server you can leave running**, updated from each release, with HTTPS. *Decided 2026-11-14: start with a small cloud server (about $5–12 a month). Still to settle when it's planned: a domain name, who it's for (invite-only or open), and the budget.* | Server & Hosting | 8 | Backlog (later) |
 | HW-113 | Bug | The `release-0.12` branch is left over from the v0.12.0 re-release; delete it on GitHub | Process & Tooling | 1 | Ready |
 
@@ -33,7 +33,9 @@ Planned on 2026-11-13 from a monetization review. Ordered so each step tests dem
 | HW-148 | Story | **Sound:** generated music per zone, ambient sound, effects and volume settings (part of the polish pack, HW-136) | Polish | 8 | In sprint |
 | HW-149 | Bug | The character-name field's pattern was invalid, so browsers ignored it | Client | 1 | Done |
 | HW-150 | Bug | **Hearthwild saves didn't come across** when a Wayhallow folder already existed: copy whenever the new folder has no world, never replace one | Desktop | 1 | Done |
-| HW-151 | Bug | **Choppy movement, running a bit sideways:** predict your own movement on screen every frame; the server still decides | Client | 2 | In review |
+| HW-151 | Bug | **Choppy movement, running a bit sideways:** predict your own movement on screen every frame; the server still decides | Client | 2 | Done |
+| HW-152 | Story | **Day and night:** sky dome, moving sun, moon and stars, shared through the server's clock | Client | 5 | Done |
+| HW-153 | Bug | Flaky test: lava damage fails now and then | Process & Tooling | 1 | Backlog |
 | HW-146 | Chore | **Rename the repository** to `drakeg/wayhallow` (GitHub redirects the old address); links, badges and the trailer's end card updated | Process & Tooling | 1 | Done |
 | HW-147 | Chore | **Secure the name:** register wayhallow.com (and common misspellings), check social handles, attorney clearance, then file in Classes 9 and 41 (about US$350 each) | Monetization | 2 | Waiting on PO |
 | HW-136 | Story | **Polish pack** for the paid edition: music, ambient sound, lighting, new creature and armour models, in a private content repo | 13 | Backlog |

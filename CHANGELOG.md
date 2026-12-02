@@ -1,3 +1,8 @@
+## 0.29.0 — Day and night (Sprint 19)
+
+- **Day and night** (HW-152): a real sky over the world. The sun rises in the east, crosses the sky and sets in the west; dawn and dusk glow warm; at night the moon and stars come out and the world turns a deep, playable blue. A day lasts 48 minutes and everyone in the world shares it. Each zone keeps its own air.
+- A hundred and fifty-five checks, including new tests for the day's timing and light.
+
 ## 0.28.2 — Smooth movement (fix)
 
 - **Fix** (HW-151): your own character moved in small jumps, because it only moved when the server's next update arrived (about seven times a second). It now moves the instant you press a key, every frame, at the server's speed, sliding along walls and houses as the server does. The server still decides where you are: any difference is eased away over a few frames, and big ones (waystones, caravans, respawning) jump straight there.
