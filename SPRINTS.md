@@ -8,6 +8,7 @@ Sprints are one week. Each has a goal, committed stories from the [backlog](BACK
 
 | Sprint | Goal | Release | Status |
 |---|---|---|---|
+| [19](docs/agile/sprints/sprint-19.md) | Polish, part 2: day and night | 0.29.0 | In progress |
 | [18](docs/agile/sprints/sprint-18.md) | Sound: music, ambience, effects | 0.28.0 | Done |
 
 ## Planned
@@ -15,8 +16,7 @@ Sprints are one week. Each has a goal, committed stories from the [backlog](BACK
 | Sprint | Goal (draft, ordered by the Product Owner) |
 |---|---|
 | 18a | **Name follow-ups:** check domains and an attorney's clearance (HW-147) |
-| 19 | **Paid edition, part 2:** better lighting and skies; creature models (HW-110) |
-| 19 | **Store launch** once the name and channel are settled (HW-124, HW-139), with the trailer and press kit |
+| 20 | **Store launch** once the name and channel are settled (HW-124, HW-139), with the trailer and press kit |
 
 ## Done
 
