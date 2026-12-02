@@ -1,3 +1,8 @@
+## 0.28.2 — Smooth movement (fix)
+
+- **Fix** (HW-151): your own character moved in small jumps, because it only moved when the server's next update arrived (about seven times a second). It now moves the instant you press a key, every frame, at the server's speed, sliding along walls and houses as the server does. The server still decides where you are: any difference is eased away over a few frames, and big ones (waystones, caravans, respawning) jump straight there.
+- Because your character now travels exactly the way it faces, it no longer looks like it's running slightly sideways while you turn.
+
 ## 0.28.1 — Bring Hearthwild saves across (fix)
 
 - **Fix** (HW-150): on some Macs the first launch as Wayhallow started with an empty world, because a Wayhallow folder already existed and the app took that to mean the move was done. It now checks for a world instead: if the Wayhallow folder has none, your Hearthwild world, accounts, characters and settings are copied in. A world already in the Wayhallow folder is never replaced, and the Hearthwild folder stays as a backup.

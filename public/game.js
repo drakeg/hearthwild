@@ -1,7 +1,7 @@
 import { gameMenu } from "./game-menu.js";
 import { servicesUi } from "./services-ui.js";
-import { WORLD_HALF, WORLD_SIZE } from "./world-config.js";
-import { zoneWeights, zoneAt } from "./terrain.js";
+import { WORLD_HALF, WORLD_SIZE, WORLD_LIMIT } from "./world-config.js";
+import { zoneWeights, zoneAt, insideHouse } from "./terrain.js";
 import { createAudio, loadVolumes } from "./audio.js";
 import { ranked, RANK_NAMES } from "./ui-model.js";
 import { REAGENTS, REAGENT_IDS } from "./reagents.js";
@@ -26,7 +26,7 @@ import {
 const charactersReady = preloadCharacters();
 import * as THREE from "./vendor/three.module.js";
 import { createDungeon } from "./dungeon-scene.js";
-import { CRYPT, dungeonOf } from "./dungeon-layout.js";
+import { CRYPT, dungeonOf, dungeonAt, walkableIn } from "./dungeon-layout.js";
 import {
   GRAPHICS,
   setGraphicsQuality,
@@ -45,6 +45,7 @@ import {
   movementVector,
   facingAngle,
 } from "./controls.js";
+import { createPredictor } from "./prediction.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("world");
 const scene = new THREE.Scene();
@@ -382,10 +383,17 @@ const keys = new Set();
 // Content that never changes (shop, quests, classes, people) arrives once and is kept here;
 // later updates carry only what is happening near the player.
 let content = null;
+// Your own movement is predicted on this screen (HW-151); pollRtt estimates how far behind the
+// server's view of you is.
+const predictor = createPredictor();
+let pollRtt = 150,
+  autoInput = { x: 0, z: 0, at: 0 };
 async function fetchState(after = 0) {
+  const sentAt = performance.now();
   const known = content && content.token === token ? `&content=${content.key}` : "",
     herbs = typeof hud !== "undefined" && hud.herbScope?.() ? `&herbs=${hud.herbScope()}` : "";
   const incoming = await api(`/api/state?after=${after}${known}${herbs}`);
+  pollRtt = pollRtt * 0.8 + (performance.now() - sentAt) * 0.2;
   if (incoming.shop) content = { token, key: incoming.content, shop: incoming.shop, recipes: incoming.recipes, smithing: incoming.smithing, classes: incoming.classes, abilities: incoming.abilities, questDefinitions: incoming.questDefinitions, npcs: incoming.npcs };
   const { token: _, key, ...rest } = content;
   // Abilities as this character uses them, with the ranks they have reached.
@@ -1343,6 +1351,11 @@ function updateModels() {
         models.set(item.id, g);
       }
       g.userData.target = { x: item.x, z: item.z };
+      if (models === playerModels && item.id === state.self.id) {
+        // The server's view of you reflects input sent a round trip, an input interval and a tick ago.
+        predictor.server(item.x, item.z, performance.now(), pollRtt + 100);
+        if (predictor.pos) g.userData.target = { ...predictor.pos };
+      }
       // Riders sit on a great amber fox; caravan passengers ride one too.
       if (models === playerModels && g.userData.rig && !!item.mounted !== !!g.userData.mount) {
         if (item.mounted) {
@@ -1933,6 +1946,31 @@ function moveKeys() {
     turnRight: keys.has("ArrowRight") || (!steer && keys.has("KeyD")),
   };
 }
+// Moves your own character by the same input the server is being sent, at the server's speed.
+function predictOwnMovement(dt) {
+  const own = state && playerModels.get(state.self.id);
+  if (!playing || !own || !predictor.pos) return;
+  const self = state.self,
+    now = performance.now();
+  let input = { x: 0, z: 0 };
+  if (!self.dead && !self.travel && !menu.isOpen() && !services.isOpen() && !$("dialogue").open) {
+    const m = moveKeys(),
+      dx = Number(m.strafeRight) - Number(m.strafeLeft),
+      dz = Number(m.back) - Number(m.forward);
+    if (dx || dz) input = movementVector(dx, dz, heading);
+    else if (now - autoInput.at < 400) input = autoInput;
+  }
+  // The same walls the server uses: dungeon rooms inside, the mountains and houses outside.
+  const canStand = self.instance
+      ? (x, z) => {
+          const d = dungeonAt(x, z);
+          return !!d && walkableIn(d, x - d.origin.x, z - d.origin.z);
+        }
+      : (x, z) => Math.abs(x) <= WORLD_LIMIT && Math.abs(z) <= WORLD_LIMIT && !insideHouse(x, z),
+    speed = self.instance ? 5 : 5 * (self.mounted ? 1.6 : 1),
+    pos = predictor.step(now, dt, input, speed, canStand);
+  own.userData.target = { x: pos.x, z: pos.z };
+}
 async function sendInput() {
   if (!playing || inputBusy) return;
   const m = moveKeys(),
@@ -1958,6 +1996,7 @@ async function sendInput() {
     const intent = await automaticIntent();
     x = intent.x;
     z = intent.z;
+    autoInput = { x, z, at: performance.now() };
     fingerprint = `${x},${z}`;
   }
   if (!x && !z && lastInput === fingerprint) return;
@@ -2128,6 +2167,7 @@ function render() {
   animateEffects(t, dt);
   animateCorpses(t);
   for (const g of npcModels.values()) g.userData.rig?.update(dt, {});
+  predictOwnMovement(dt);
   for (const models of [playerModels, enemyModels])
     for (const g of models.values()) {
       const p = g.userData.target;
