@@ -31,7 +31,8 @@ Planned on 2026-11-13 from a monetization review. Ordered so each step tests dem
 | HW-121 | Chore | Decide what's sold versus free: **decided 2026-12-01** (see [editions](docs/business/editions.md)); the paid channel is still open | 1 | Done |
 | HW-141 | Bug | **Check that the world boss shows in the game window on a real graphics card.** The server sends it to nearby players (verified over the real API), but in the slow software renderer used for the trailer it never appeared on screen. Needed before it goes in a trailer | Gameplay | 1 | Ready |
 | HW-148 | Story | **Sound:** generated music per zone, ambient sound, effects and volume settings (part of the polish pack, HW-136) | Polish | 8 | In sprint |
-| HW-149 | Bug | The character-name field's pattern was invalid, so browsers ignored it | Client | 1 | In sprint |
+| HW-149 | Bug | The character-name field's pattern was invalid, so browsers ignored it | Client | 1 | Done |
+| HW-150 | Bug | **Hearthwild saves didn't come across** when a Wayhallow folder already existed: copy whenever the new folder has no world, never replace one | Desktop | 1 | In review |
 | HW-146 | Chore | **Rename the repository** to `drakeg/wayhallow` (GitHub redirects the old address); links, badges and the trailer's end card updated | Process & Tooling | 1 | Done |
 | HW-147 | Chore | **Secure the name:** register wayhallow.com (and common misspellings), check social handles, attorney clearance, then file in Classes 9 and 41 (about US$350 each) | Monetization | 2 | Waiting on PO |
 | HW-136 | Story | **Polish pack** for the paid edition: music, ambient sound, lighting, new creature and armour models, in a private content repo | 13 | Backlog |

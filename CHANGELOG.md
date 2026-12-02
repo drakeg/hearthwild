@@ -1,3 +1,8 @@
+## 0.28.1 — Bring Hearthwild saves across (fix)
+
+- **Fix** (HW-150): on some Macs the first launch as Wayhallow started with an empty world, because a Wayhallow folder already existed and the app took that to mean the move was done. It now checks for a world instead: if the Wayhallow folder has none, your Hearthwild world, accounts, characters and settings are copied in. A world already in the Wayhallow folder is never replaced, and the Hearthwild folder stays as a backup.
+- Desktop sign-ins don't carry over (the system keeps them per app name): sign in once with your usual account name and password.
+
 ## 0.28.0 — Sound (Sprint 18)
 
 - **Wayhallow has sound** (HW-148). Until now the game was silent.
