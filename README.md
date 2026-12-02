@@ -64,6 +64,7 @@ The installers aren't signed by a registered developer yet. On macOS, right-clic
   - **mail** at any provisioner's mailbox;
   - **face-to-face trading** (right-click a player, or `/trade Name`);
   - **chat** that only your own faction can read.
+- **Sound:** music written by the game as you play, with its own mood in every zone and a drumbeat that rises in combat, plus ambient sound and effects. Set the volumes in the game menu (**Esc**).
 - **Achievements (Y):** 25 goals across the whole game. Ten of them unlock a **title** for your nameplate.
 
 ## Controls

@@ -1,7 +1,8 @@
 import { gameMenu } from "./game-menu.js";
 import { servicesUi } from "./services-ui.js";
 import { WORLD_HALF, WORLD_SIZE } from "./world-config.js";
-import { zoneWeights } from "./terrain.js";
+import { zoneWeights, zoneAt } from "./terrain.js";
+import { createAudio, loadVolumes } from "./audio.js";
 import { ranked, RANK_NAMES } from "./ui-model.js";
 import { REAGENTS, REAGENT_IDS } from "./reagents.js";
 import { withTalents } from "./talents.js";
@@ -1434,6 +1435,7 @@ function updateModels() {
   guildUi.update(state);
   finderUi.update(state);
   tradeUi.update(state);
+  if (sound && state.self) sound.update(state, { zone: zoneAt(state.self.x, state.self.z), instance: state.self.instance, raid: !!dungeonOf(state.self.instance)?.raid });
   achievementsUi.update(state);
   showDemoBanner(state.demo);
   // Unread mail waits at any provisioner's mailbox.
@@ -2483,6 +2485,18 @@ const character = characterUi({
   },
   focusWorld: () => canvas.focus(),
 });
+// Sound starts with the first click or key press (browsers block it until then).
+let sound = null;
+function startSound() {
+  try {
+    sound ??= createAudio();
+    sound?.unlock();
+  } catch (e) {
+    console.warn("Sound is unavailable:", e);
+  }
+}
+addEventListener("pointerdown", startSound);
+addEventListener("keydown", startSound);
 const menu = gameMenu({
   stop: () => {
     keys.clear();
@@ -2514,6 +2528,13 @@ const menu = gameMenu({
   camera: setCamera,
   getCamera: () => ({ mode: cameraMode, sensitivity: mouseSensitivity }),
   graphics: { current: GRAPHICS.quality, set: setGraphicsQuality },
+  sound: {
+    get: () => sound?.volumes() ?? loadVolumes(),
+    set: (key, value) => {
+      startSound();
+      sound?.setVolume(key, value);
+    },
+  },
 });
 $("game-menu-button").onclick = () => menu.toggle();
 document.addEventListener("hearthwild-character", () => character.toggle());

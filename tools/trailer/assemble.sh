@@ -41,8 +41,9 @@ ffmpeg -loglevel error -y -framerate 30 -i $C/end.png -vf "format=yuv420p,loop=-
 ls $S/*.mp4 | grep -v tmp | sort | sed "s|^|file '$PWD/|; s|$|'|" > $S/list.txt
 ffmpeg -loglevel error -y -f concat -safe 0 -i $S/list.txt -c copy $W/video.mp4
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $W/video.mp4)
-# An original, quiet pad: an A-minor chord drifting to F and C, slowly swelling.
-ffmpeg -loglevel error -y -f lavfi -i "aevalsrc='0.10*sin(2*PI*110*t)+0.07*sin(2*PI*164.81*t)+0.06*sin(2*PI*220*t)+0.05*sin(2*PI*261.63*t)*(0.5+0.5*sin(2*PI*t/16))+0.05*sin(2*PI*174.61*t)*(0.5-0.5*sin(2*PI*t/16))+0.04*sin(2*PI*329.63*t)*(0.5+0.5*sin(2*PI*t/11))':s=44100:d=$D" -af "lowpass=f=1200,aecho=0.8:0.7:300|700:0.35|0.25,volume=1.6,afade=t=in:st=0:d=3,afade=t=out:st=$(echo "$D-4" | bc):d=4" -c:a aac -b:a 160k $W/pad.m4a
+# The soundtrack is the game's own generated music (docs/press/wayhallow-sound-sample.mp3),
+# trimmed to the trailer's length with a fade at each end.
+ffmpeg -loglevel error -y -i docs/press/wayhallow-sound-sample.mp3 -af "atrim=0:$D,afade=t=in:st=0:d=2,afade=t=out:st=$(echo "$D-4" | bc):d=4" -c:a aac -b:a 160k $W/pad.m4a
 ffmpeg -loglevel error -y -i $W/video.mp4 -i $W/pad.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest -movflags +faststart $W/trailer.tmp.mp4
 mv $W/trailer.tmp.mp4 docs/press/wayhallow-trailer.mp4
 cp $C/wordmark.png docs/press/wayhallow-wordmark.png
